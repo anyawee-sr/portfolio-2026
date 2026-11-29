@@ -51,3 +51,6 @@ storybook-static
 
 # claude code local settings (machine-specific permissions)
 /.claude/settings.json
+
+# implementation plans (working notes, not part of the record)
+/docs/plans/
