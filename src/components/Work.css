@@ -1,0 +1,20 @@
+/* Work.css — wired via @import in globals.css, not imported by
+   Work.tsx — see globals manifest.
+
+   Desktop stagger for <WorkCardReveal>'s `animate-rise-in`: from `md`
+   up the whole fan enters the viewport together, so each card waits a
+   beat after the one before it. Below `md` the cards stack vertically
+   and each one arrives on its own as you scroll, so there's nothing to
+   stagger against — no delay there. Same positional `:nth-child`
+   approach as Header.css's menu badges. */
+@variant md {
+  .work-card-reveal:nth-child(2) {
+    animation-delay: 90ms;
+  }
+  .work-card-reveal:nth-child(3) {
+    animation-delay: 180ms;
+  }
+  .work-card-reveal:nth-child(4) {
+    animation-delay: 270ms;
+  }
+}

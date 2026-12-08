@@ -4,6 +4,7 @@ import type { Link } from "@/data/types";
 import { cn } from "@/lib/cn";
 
 import { CaseStudyCard } from "@/components/CaseStudyCard";
+import { WorkCardReveal } from "@/components/WorkCardReveal";
 import { ArrowRightIcon } from "@/components/ui/ArrowRightIcon";
 import { Pill } from "@/components/ui/Pill";
 
@@ -67,7 +68,7 @@ export function Work() {
           const layout = CARD_LAYOUTS[i % CARD_LAYOUTS.length];
 
           return (
-            <li key={study.slug}>
+            <WorkCardReveal key={study.slug}>
               <CaseStudyCard
                 study={study}
                 className={cn(
@@ -76,7 +77,7 @@ export function Work() {
                   layout.fanLg,
                 )}
               />
-            </li>
+            </WorkCardReveal>
           );
         })}
       </ul>

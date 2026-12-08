@@ -7,6 +7,7 @@
    CSS via JS would sit outside that graph and lose @utility support. ── */
 @import "../components/Header.css";
 @import "../components/AboutMe.css";
+@import "../components/Work.css";
 
 /* ============================================================
    PRIMITIVES — raw values with no meaning attached. Never
