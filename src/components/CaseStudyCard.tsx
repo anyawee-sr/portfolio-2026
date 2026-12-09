@@ -45,7 +45,7 @@ export function CaseStudyCard({ study, className }: ICaseStudyCardProps) {
           next card in Work's stack covers the bottom of this one. */}
       <span
         aria-hidden="true"
-        className="type-body-s mt-2 mb-3 inline-flex items-center justify-center gap-1 uppercase italic text-text-secondary transition-colors duration-200 group-hover:text-brand"
+        className="type-body-s mt-2 mb-3 inline-flex items-center justify-center gap-1 uppercase italic text-brand underline-offset-2 group-hover:underline"
       >
         Read more
         <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
