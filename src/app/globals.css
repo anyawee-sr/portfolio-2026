@@ -404,6 +404,32 @@
   animation: rise-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
+/* SETTLE — rise-in's bounce without the fade or the climb, for an
+   element that's already painted when the page opens (WorkCardReveal's
+   cards on `/#work` or a mid-page refresh). Never touches `opacity`, so
+   there's no blink-out frame, and both ends are the resting pose, so
+   `both` + a stagger `animation-delay` holds it still instead of
+   snapping it out of place during the wait. Same `translate`/`scale`
+   properties as rise-in, so it layers on rotate the same way. */
+@keyframes settle {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  30% {
+    translate: 0 8px;
+    scale: 0.96;
+  }
+  65% {
+    translate: 0 -6px;
+    scale: 1.04;
+  }
+}
+@utility animate-settle {
+  animation: settle 0.6s ease-in-out both;
+}
+
 /* SHAKE-X — periodic side-to-side wiggle that nudges the resting
    back-to-top bubble to read as clickable. Uses `translate`, not
    `rotate` — the bubble's static tilt is Tailwind's individual

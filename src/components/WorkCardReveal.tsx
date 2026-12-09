@@ -10,7 +10,7 @@ export interface IWorkCardRevealProps {
 
 const REVEAL_THRESHOLD = 0.3;
 
-type RevealState = "shown" | "waiting" | "revealing";
+type RevealState = "shown" | "waiting" | "revealing" | "settling";
 
 /** The `<li>` around each card in <Work>: plays the shared `rise-in`
  * bounce once, the first time the card scrolls into view, so the
@@ -24,8 +24,8 @@ type RevealState = "shown" | "waiting" | "revealing";
  * already be showing on its way to the threshold, and rise-in's
  * `opacity: 0` start frame would make it blink out and back in. A card
  * already on screen at the first report (tall viewport, refresh
- * mid-page, `/#work`) counts as seen and is left alone for the same
- * reason.
+ * mid-page, `/#work`) can't rise in for the same reason, so it plays
+ * `settle` instead — the same bounce in place, with no fade.
  *
  * The animation lives on this `<li>`, never on <CaseStudyCard>: rise-in
  * writes `translate`/`scale`, the same properties the card's fan layout
@@ -56,6 +56,7 @@ export function WorkCardReveal({ children }: IWorkCardRevealProps) {
           isFirstReport = false;
 
           if (entry.isIntersecting) {
+            setRevealState("settling");
             observer.disconnect();
           } else {
             setRevealState("waiting");
@@ -84,6 +85,7 @@ export function WorkCardReveal({ children }: IWorkCardRevealProps) {
         "work-card-reveal",
         revealState === "waiting" && "opacity-0",
         revealState === "revealing" && "animate-rise-in",
+        revealState === "settling" && "animate-settle",
       )}
     >
       {children}

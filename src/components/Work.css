@@ -1,7 +1,8 @@
 /* Work.css — wired via @import in globals.css, not imported by
    Work.tsx — see globals manifest.
 
-   Desktop stagger for <WorkCardReveal>'s `animate-rise-in`: from `md`
+   Desktop stagger for <WorkCardReveal>'s `animate-rise-in` (and
+   `animate-settle`, which picks up the same delays): from `md`
    up the whole fan enters the viewport together, so each card waits a
    beat after the one before it. Below `md` the cards stack vertically
    and each one arrives on its own as you scroll, so there's nothing to
