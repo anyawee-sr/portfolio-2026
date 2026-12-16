@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     ...caseStudies.map((study) => `/work/${study.slug}/`),
     "/privacy/",
+    "/work/loop-parts/privacy/",
   ];
 
   return paths.map((path) => ({
