@@ -140,7 +140,7 @@ export interface ICaseStudy { ... }
 ### Heading hierarchy
 
 ```
-h1  Anyawee Sr. / Frontend Engineer     [type-display]
+h1  Anyawee Sr. / Software Engineer     [type-display]
 ├── h2  FLUID DYNAMICS                  [type-h2]
 ├── h2  (section title ของ process)     [type-h2]
 │   ├── h3  FILL OUT THE FORM 01.       [type-h3]
@@ -160,7 +160,7 @@ h1  Anyawee Sr. / Frontend Engineer     [type-display]
 ```jsx
 <h1 className="type-display text-text-primary">
   Anyawee Sr.
-  <span className="block type-h2 text-brand">Frontend Engineer</span>
+  <span className="block type-h2 text-brand">Software Engineer</span>
 </h1>
 ```
 
@@ -250,7 +250,7 @@ breakpoint ใช้ default ของ Tailwind (`sm:640 md:768 lg:1024`) — �
 - **desktop: คง element ตกแต่งครบทุกชิ้น** (พื้นกราฟ + ของตกแต่งทั้งหมด)
 - **mobile: คงไว้แค่ googly eyes** — ตัดของตกแต่งอื่นออก (ลดความรกบนจอแคบ)
   ทำผ่าน responsive visibility: ของตกแต่งอื่น `hidden md:block`, googly eyes แสดงทั้งสองจอ
-- `type-display` มี `clamp()` ย่อเองได้ ✅ แต่ `type-h2` (บรรทัด "Frontend Engineer")
+- `type-display` มี `clamp()` ย่อเองได้ ✅ แต่ `type-h2` (บรรทัด "Software Engineer")
   เป็น 34px คงที่ — **ต้องเปิดมือถือดูจริง** ว่าคู่กับ display ที่ย่อแล้วสมส่วนไหม
 - googly eyes ต้อง `aria-hidden="true"` + เคารพ `prefers-reduced-motion` ถ้า animate
 

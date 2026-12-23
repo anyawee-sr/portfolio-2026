@@ -8,8 +8,9 @@ import { Footer } from "@/components/Footer";
 import { AnalyticsListener } from "@/components/AnalyticsListener";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
-const title = "Anyawee Sr. — Frontend Engineer";
-const description = "Portfolio of Anyawee Sr., a frontend engineer.";
+const title = "Anyawee Sr. — Software Engineer";
+const description =
+  "Portfolio of Anyawee Sr., a software engineer with a frontend focus.";
 
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
