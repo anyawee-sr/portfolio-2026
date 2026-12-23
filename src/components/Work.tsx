@@ -36,6 +36,12 @@ const CARD_LAYOUTS = [
     stackMobile: "translate-x-4 -mt-12 z-40 sm:translate-x-0 sm:mt-0 sm:z-auto",
     fanLg: "lg:-ml-10 lg:-translate-y-3 lg:z-40",
   },
+  {
+    rotation: "-rotate-3 sm:rotate-3 md:-rotate-6",
+    stackMobile:
+      "-translate-x-4 -mt-12 z-50 sm:translate-x-0 sm:mt-0 sm:z-auto",
+    fanLg: "lg:-ml-10 lg:translate-y-6 lg:z-50",
+  },
 ];
 
 export function Work() {
