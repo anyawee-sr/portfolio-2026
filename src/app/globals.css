@@ -10,6 +10,18 @@
 @import "../components/Work.css";
 
 /* ============================================================
+   CUSTOM VARIANTS
+   ============================================================ */
+
+/* `pinned:` — the Work section's scroll-pinned layout. Needs width
+   (two columns fit from `lg`) AND height: below ~760px tall the intro
+   copy no longer fits the 100vh pinned panel and would be cut off, so
+   short laptop viewports fall back to the carousel layout instead.
+   The component's JS mirrors this exact query in matchMedia — change
+   both together. */
+@custom-variant pinned (@media (min-width: 64rem) and (min-height: 47.5rem));
+
+/* ============================================================
    PRIMITIVES — raw values with no meaning attached. Never
    reference these directly from a component; alias them via
    the semantic layer below instead.
@@ -25,6 +37,8 @@
   --neutral-25: #FDFAF6; /* card white */
   --neutral-20: #FCFCF8; /* photo-surface fallback — surface-graph's bg-color while its background image loads */
   --pink-100: #FDE6E0; /* pink tint */
+  --blue-100: #D9ECF6; /* pale sky — device-frame screen, from the case-study cover palette */
+  --blue-600: #3E79A3; /* steel blue — device-frame shading */
 
   /* pattern primitives */
   --dot-tint: rgba(107, 97, 92, 0.35); /* neutral-500 at low opacity — surface-dotted fill */
@@ -49,6 +63,10 @@
   --color-surface-card: var(--neutral-25);
   --color-surface-accent: var(--pink-100);
   --color-surface-photo-fallback: var(--neutral-20);
+  /* device frames in the Work section — the frame SVGs carry their own
+     baked-in colours; these cover the bits drawn in CSS on top of them */
+  --color-device-screen: var(--blue-100); /* screen area while no screenshot is set */
+  --color-device-shade: var(--blue-600); /* phone notch */
 
   /* font family — Montserrat primary, Bai Jamjuree (Thai) then
      system fallbacks, in that order */
