@@ -17,6 +17,17 @@ export interface ICaseStudy {
 
 export const caseStudies = [
   {
+    slug: "buildings-refuse-to-come-back",
+    type: "frontend",
+    title: "When Buildings Refuse to Come Back",
+    subTitle:
+      "A 3D building model was supposed to fade on zoom, revealing the floor plan inside — but zooming back out left it stuck see-through.",
+    imageId: "case-03",
+    imageSrc: "/images/work/buildings-refuse-to-come-back/cover.webp",
+    imageAlt:
+      "Isometric 3D model of a city block's high-rise towers, rendered solid over a pale street map.",
+  },
+  {
     slug: "data-layer-new-entity",
     type: "frontend",
     title: "Designing the Data Layer for a New Entity",
@@ -36,17 +47,6 @@ export const caseStudies = [
     imageSrc: "/images/work/new-member-on-the-map/cover.webp",
     imageAlt:
       "Isometric parking lot with one section outlined in red and a blue parking pin hovering above it.",
-  },
-  {
-    slug: "buildings-refuse-to-come-back",
-    type: "frontend",
-    title: "When Buildings Refuse to Come Back",
-    subTitle:
-      "A 3D building model was supposed to fade on zoom, revealing the floor plan inside — but zooming back out left it stuck see-through.",
-    imageId: "case-03",
-    imageSrc: "/images/work/buildings-refuse-to-come-back/cover.webp",
-    imageAlt:
-      "Isometric 3D model of a city block's high-rise towers, rendered solid over a pale street map.",
   },
   {
     slug: "new-kid-at-school",
