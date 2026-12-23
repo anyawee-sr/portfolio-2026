@@ -1,5 +1,5 @@
 export interface ICaseStudy {
-  /** Kebab-case identifier — doubles as the React list key and the /work/[slug] detail link. */
+  /** Kebab-case identifier — doubles as the React list key and the /case-studies/[slug] detail link. */
   slug: string;
   /**
    * Discipline chip shown on the card:
@@ -73,7 +73,7 @@ export const caseStudies = [
 
 /**
  * Union of every valid case study slug, derived from `caseStudies` itself —
- * never hand-maintained. Used by the `/work/[slug]` body registry
+ * never hand-maintained. Used by the `/case-studies/[slug]` body registry
  * (`Record<TCaseStudySlug, ComponentType>`, see docs/adr/0001) so adding a
  * case study without writing its body component fails at compile time.
  */

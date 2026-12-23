@@ -1,7 +1,7 @@
 import NextLink from "next/link";
 
 import type { ICaseStudy } from "@/data/caseStudies";
-import { workDetailPath } from "@/data/routes";
+import { caseStudyPath } from "@/data/routes";
 import { cn } from "@/lib/cn";
 
 import { ArrowRightIcon } from "@/components/ui/ArrowRightIcon";
@@ -25,7 +25,7 @@ export function CaseStudyCard({ study, className }: ICaseStudyCardProps) {
       <CaseStudyChip variant={study.type} />
       <h3 className="type-h3 line-clamp-4 text-center text-brand">
         <NextLink
-          href={workDetailPath(study.slug)}
+          href={caseStudyPath(study.slug)}
           {...trackAttrs("case_study_open", {
             slug: study.slug,
             location: "work_grid",

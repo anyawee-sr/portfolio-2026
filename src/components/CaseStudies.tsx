@@ -11,7 +11,7 @@ import { Pill } from "@/components/ui/Pill";
 const viewAllLink: Link = {
   type: "internal",
   label: "View all",
-  to: "workAll",
+  to: "caseStudiesAll",
 };
 
 const CARD_LAYOUTS = [
@@ -61,7 +61,7 @@ export function CaseStudies() {
           <br />
           notes, lessons, and small discoveries.
         </p>
-        {/* TODO: will display when `/work` page is live */}
+        {/* TODO: will display when `/case-studies` page is live */}
         {/* <Pill
           link={viewAllLink}
           arrow={<ArrowRightIcon />}

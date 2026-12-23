@@ -14,7 +14,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/work/[slug]">): Promise<Metadata> {
+}: PageProps<"/case-studies/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const study = caseStudies.find((item) => item.slug === slug);
 
@@ -38,7 +38,7 @@ export async function generateMetadata({
 
 export default async function WorkDetailPage({
   params,
-}: PageProps<"/work/[slug]">) {
+}: PageProps<"/case-studies/[slug]">) {
   const { slug } = await params;
   const index = caseStudies.findIndex((item) => item.slug === slug);
 

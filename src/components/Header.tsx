@@ -40,7 +40,7 @@ export function Header() {
   // instead of hash anchors, swap this for pathname-based active matching
   // and delete the IntersectionObserver. `pathname` is a dependency purely
   // to re-arm the observer when navigating back to `/` from a page (like
-  // `/work/[slug]`) where the target sections don't exist — Header lives in
+  // `/case-studies/[slug]`) where the target sections don't exist — Header lives in
   // the root layout and never unmounts across client-side navigation, so
   // without this the observer set up on first mount would never look for
   // the sections again.
@@ -55,7 +55,7 @@ export function Header() {
       .filter((section): section is HTMLElement => section !== null);
 
     // Deliberately not resetting activeHash here. On pages without these
-    // sections (e.g. `/work/[slug]`), this lets activeHash keep whatever
+    // sections (e.g. `/case-studies/[slug]`), this lets activeHash keep whatever
     // value it already had: still "case-studies" if the user navigated in
     // from a case study card on the landing page (so the highlight persists), or still
     // null if they loaded the detail page directly (so nothing highlights).
@@ -154,7 +154,7 @@ export function Header() {
   // click (e.g. `/#work#work`), so we sync the address bar ourselves via a
   // plain history.pushState instead of routing the click through next/link.
   // If the target doesn't exist (e.g. clicking "Work" from
-  // `/work/[slug]`), we leave the event alone so next/link can still
+  // `/case-studies/[slug]`), we leave the event alone so next/link can still
   // navigate to the landing page normally.
   function handleNavLinkClick(
     event: React.MouseEvent<HTMLAnchorElement>,
