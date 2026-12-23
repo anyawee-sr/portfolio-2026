@@ -49,6 +49,16 @@ export const caseStudies = [
       "Isometric 3D model of a city block's high-rise towers, rendered solid over a pale street map.",
   },
   {
+    slug: "new-kid-at-school",
+    type: "frontend",
+    title: "New Kid at School",
+    subTitle:
+      "My first project of my own at a new job: a directory template built for malls, handed to a school.",
+    imageId: "case-05",
+    // TODO: add imageSrc + rewrite imageAlt once the cover illustration exists
+    imageAlt: "Cover illustration for the New Kid at School case study.",
+  },
+  {
     slug: "thats-a-wrap-on-my-editing-era",
     type: "editor",
     title: "That's a Wrap on My Editing Era",
