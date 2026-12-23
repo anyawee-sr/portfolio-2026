@@ -7,14 +7,14 @@ import { ArrowLeftIcon } from "@/components/ui/ArrowLeftIcon";
 import { CaseStudyChip } from "@/components/ui/CaseStudyChip";
 import { Eye } from "@/components/ui/Eye";
 
-export interface IWorkDetailHeroProps {
+export interface ICaseStudyDetailHeroProps {
   study: ICaseStudy;
 }
 
-export function WorkDetailHero({ study }: IWorkDetailHeroProps) {
+export function CaseStudyDetailHero({ study }: ICaseStudyDetailHeroProps) {
   return (
     <section
-      aria-labelledby="work-detail-title"
+      aria-labelledby="case-study-detail-title"
       className="surface-graph relative overflow-x-hidden px-4 pt-3 pb-4 md:px-11 md:pb-10"
     >
       <div className="relative flex flex-col mx-auto max-w-290">
@@ -34,7 +34,7 @@ export function WorkDetailHero({ study }: IWorkDetailHeroProps) {
         <CaseStudyChip variant={study.type} />
 
         <h1
-          id="work-detail-title"
+          id="case-study-detail-title"
           className="type-h1 text-brand line-clamp-3 sm:line-clamp-2 lg:max-w-4/5"
         >
           {study.title}

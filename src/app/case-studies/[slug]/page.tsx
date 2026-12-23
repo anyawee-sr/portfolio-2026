@@ -4,9 +4,9 @@ import { notFound } from "next/navigation";
 import { caseStudies } from "@/data/caseStudies";
 
 import { PaperTear } from "@/components/ui/PaperTear";
-import { workDetailBodies } from "@/components/work-detail/bodies";
-import { WorkDetailHero } from "@/components/work-detail/WorkDetailHero";
-import { WorkDetailNav } from "@/components/work-detail/WorkDetailNav";
+import { caseStudyBodies } from "@/components/case-study-detail/bodies";
+import { CaseStudyDetailHero } from "@/components/case-study-detail/CaseStudyDetailHero";
+import { CaseStudyDetailNav } from "@/components/case-study-detail/CaseStudyDetailNav";
 
 export function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.slug }));
@@ -36,7 +36,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function WorkDetailPage({
+export default async function CaseStudyDetailPage({
   params,
 }: PageProps<"/case-studies/[slug]">) {
   const { slug } = await params;
@@ -52,15 +52,15 @@ export default async function WorkDetailPage({
   const next =
     index < caseStudies.length - 1 ? caseStudies[index + 1] : undefined;
 
-  const Body = workDetailBodies[study.slug];
+  const Body = caseStudyBodies[study.slug];
 
   return (
     <main className="flex-1">
-      <WorkDetailHero study={study} />
+      <CaseStudyDetailHero study={study} />
       <PaperTear variant="header-detail" />
       <div className="bg-surface-base surface-dotted overflow-x-hidden">
         <Body />
-        <WorkDetailNav prev={prev} next={next} />
+        <CaseStudyDetailNav prev={prev} next={next} />
       </div>
     </main>
   );

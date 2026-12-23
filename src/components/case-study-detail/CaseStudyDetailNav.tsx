@@ -7,12 +7,12 @@ import { ArrowLeftIcon } from "@/components/ui/ArrowLeftIcon";
 import { ArrowRightIcon } from "@/components/ui/ArrowRightIcon";
 import { trackAttrs } from "@/lib/analytics";
 
-export interface IWorkDetailNavProps {
+export interface ICaseStudyDetailNavProps {
   prev: ICaseStudy | undefined;
   next: ICaseStudy | undefined;
 }
 
-export function WorkDetailNav({ prev, next }: IWorkDetailNavProps) {
+export function CaseStudyDetailNav({ prev, next }: ICaseStudyDetailNavProps) {
   return (
     <nav aria-label="Case studies" className="mx-auto max-w-180">
       <div className="flex flex-col items-start justify-between gap-4 mx-4 pt-10 pb-20 border-t border-dashed border-text-secondary/60 sm:flex-row md:mx-0">

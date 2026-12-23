@@ -27,7 +27,7 @@ const SIZE_CLASSES: Record<TEyeSize, string> = {
  * underneath and visibly lightens under the glint's alpha.
  *
  * The glint's `relative` positioning context lives on an inner wrapper,
- * not this root — callers (Footer, Hero, WorkDetailHero) override this
+ * not this root — callers (Footer, Hero, CaseStudyDetailHero) override this
  * root's position via `className` (e.g. `absolute right-24`) to overlap
  * two Eyes. Tailwind emits `.relative` after `.absolute`, so a
  * `relative` here would always beat a caller's `absolute` and silently
