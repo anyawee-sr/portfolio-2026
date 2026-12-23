@@ -1,4 +1,4 @@
-![Anyawee Sr. — Frontend Engineer portfolio](src/app/opengraph-image.png)
+![Anyawee Sr. — Software Engineer portfolio](src/app/opengraph-image.png)
 
 # Anyawee Sr. — Portfolio
 
