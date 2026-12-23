@@ -28,7 +28,7 @@ export function CaseStudyCard({ study, className }: ICaseStudyCardProps) {
           href={caseStudyPath(study.slug)}
           {...trackAttrs("case_study_open", {
             slug: study.slug,
-            location: "work_grid",
+            location: "case_studies_grid",
           })}
           className="after:absolute after:inset-0 focus-visible:outline-none"
         >
