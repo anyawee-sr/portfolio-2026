@@ -23,8 +23,8 @@ export function NewMemberOnTheMap() {
           ]}
         />
         <WorkVideo
-          src="/videos/work/new-member-on-the-map/section-highlight-on-tap.mp4"
-          poster="/images/work/new-member-on-the-map/section-highlight-on-tap-poster.webp"
+          src="/videos/case-studies/new-member-on-the-map/section-highlight-on-tap.mp4"
+          poster="/images/case-studies/new-member-on-the-map/section-highlight-on-tap-poster.webp"
           label="Tapping an empty spot in a parking lot on the map: a hidden section lights up with a red outline and its detail sheet slides up."
           width={592}
           height={832}
@@ -86,7 +86,7 @@ function buildSectionMarker(section: Section) {
         />
         <div className="mx-auto grid w-full max-w-135 grid-cols-1 gap-6 px-5 pt-5 md:max-w-none md:grid-cols-2 md:px-0">
           <WorkImage
-            src="/images/work/new-member-on-the-map/section-hidden-by-default.webp"
+            src="/images/case-studies/new-member-on-the-map/section-hidden-by-default.webp"
             alt="Mall floor plan on mobile with an empty parking lot — the section there is hidden."
             width={510}
             height={718}
@@ -95,7 +95,7 @@ function buildSectionMarker(section: Section) {
             caption="Default: the section stays hidden, leaving only the parking lot."
           />
           <WorkImage
-            src="/images/work/new-member-on-the-map/section-highlighted-active.webp"
+            src="/images/case-studies/new-member-on-the-map/section-highlighted-active.webp"
             alt="The same parking lot with the section highlighted in a red outline and its detail sheet open, showing section-1 (R)."
             width={510}
             height={718}
