@@ -42,7 +42,7 @@ export function CaseStudyCard({ study, className }: ICaseStudyCardProps) {
           stretches over the whole card, so a second <a> here would double
           the Tab stops and add a vague "read more" link for screen readers.
           Sits under the description, not at the card's foot: on mobile the
-          next card in Work's stack covers the bottom of this one. */}
+          next card in the Case Studies stack covers the bottom of this one. */}
       <span
         aria-hidden="true"
         className="type-body-s mt-2 mb-3 inline-flex items-center justify-center gap-1 uppercase italic text-brand underline-offset-2 group-hover:underline"

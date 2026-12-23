@@ -25,10 +25,10 @@ export function WorkDetailHero({ study }: IWorkDetailHeroProps) {
         />
 
         <NextLink
-          href={routes.work}
+          href={routes.caseStudies}
           className="type-label -ml-2 inline-flex min-h-11 items-center gap-2 rounded-sm px-2 uppercase text-text-primary transition-colors hover:text-brand"
         >
-          <ArrowLeftIcon /> Work
+          <ArrowLeftIcon /> Case Studies
         </NextLink>
 
         <CaseStudyChip variant={study.type} />

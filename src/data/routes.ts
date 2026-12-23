@@ -7,16 +7,17 @@
  * home" pill via `Pill`) that need a `keyof typeof routes` value —
  * `Header.tsx`'s wordmark still hardcodes `href="/"` directly.
  *
- * `work`/`aboutMe` are hash anchors into homepage sections, not
- * separate pages — this is a single-page site.
+ * `work`/`caseStudies`/`aboutMe` are hash anchors into homepage
+ * sections, not separate pages — this is a single-page site.
  *
  * `workAll` is reserved for a future full case-study listing page —
- * not built yet, added ahead of time so the Work section's "View all"
+ * not built yet, added ahead of time so the Case Studies section's "View all"
  * CTA has a real (if 404-for-now) destination instead of `href="#"`.
  */
 export const routes = {
   home: "/",
   work: "/#work",
+  caseStudies: "/#case-studies",
   aboutMe: "/#about-me",
   workAll: "/work",
   privacy: "/privacy",

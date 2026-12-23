@@ -2,7 +2,7 @@ import { AboutMe } from "@/components/AboutMe";
 import { Hero } from "@/components/Hero";
 import { Skills } from "@/components/Skills";
 import { PaperTear } from "@/components/ui/PaperTear";
-import { Work } from "@/components/Work";
+import { CaseStudies } from "@/components/CaseStudies";
 
 export default function Home() {
   return (
@@ -11,7 +11,7 @@ export default function Home() {
       <PaperTear variant="hero-skills" />
       <Skills />
       <PaperTear variant="skills-work" />
-      <Work />
+      <CaseStudies />
       <AboutMe />
     </main>
   );

@@ -4,7 +4,7 @@ import type { Link } from "@/data/types";
 import { cn } from "@/lib/cn";
 
 import { CaseStudyCard } from "@/components/CaseStudyCard";
-import { WorkCardReveal } from "@/components/WorkCardReveal";
+import { CaseStudyCardReveal } from "@/components/CaseStudyCardReveal";
 import { ArrowRightIcon } from "@/components/ui/ArrowRightIcon";
 import { Pill } from "@/components/ui/Pill";
 
@@ -44,15 +44,15 @@ const CARD_LAYOUTS = [
   },
 ];
 
-export function Work() {
+export function CaseStudies() {
   return (
     <section
-      id="work"
-      aria-labelledby="work-title"
-      className="scroll-mt-20 overflow-x-hidden bg-surface-accent px-4 py-16 md:px-11 md:py-20"
+      id="case-studies"
+      aria-labelledby="case-studies-title"
+      className="scroll-mt-20 overflow-x-hidden bg-surface-accent surface-dotted px-4 py-16 md:px-11 md:py-20"
     >
-      <h2 id="work-title" className="sr-only">
-        Work
+      <h2 id="case-studies-title" className="sr-only">
+        Case Studies
       </h2>
 
       <div className="flex flex-col items-center gap-3.5">
@@ -74,7 +74,7 @@ export function Work() {
           const layout = CARD_LAYOUTS[i % CARD_LAYOUTS.length];
 
           return (
-            <WorkCardReveal key={study.slug}>
+            <CaseStudyCardReveal key={study.slug}>
               <CaseStudyCard
                 study={study}
                 className={cn(
@@ -83,7 +83,7 @@ export function Work() {
                   layout.fanLg,
                 )}
               />
-            </WorkCardReveal>
+            </CaseStudyCardReveal>
           );
         })}
       </ul>

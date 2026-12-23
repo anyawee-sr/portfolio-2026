@@ -7,7 +7,7 @@
    CSS via JS would sit outside that graph and lose @utility support. ── */
 @import "../components/Header.css";
 @import "../components/AboutMe.css";
-@import "../components/Work.css";
+@import "../components/CaseStudies.css";
 
 /* ============================================================
    CUSTOM VARIANTS
@@ -423,8 +423,8 @@
 }
 
 /* SETTLE — rise-in's bounce without the fade or the climb, for an
-   element that's already painted when the page opens (WorkCardReveal's
-   cards on `/#work` or a mid-page refresh). Never touches `opacity`, so
+   element that's already painted when the page opens (CaseStudyCardReveal's
+   cards on `/#case-studies` or a mid-page refresh). Never touches `opacity`, so
    there's no blink-out frame, and both ends are the resting pose, so
    `both` + a stagger `animation-delay` holds it still instead of
    snapping it out of place during the wait. Same `translate`/`scale`

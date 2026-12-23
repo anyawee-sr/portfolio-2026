@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * Discipline chip — 'frontend' solid, 'editor' outline. Shared between
- * CaseStudyCard.tsx (Work section grid) and WorkDetailHero.tsx (/work/[slug]
+ * CaseStudyCard.tsx (Case Studies grid) and WorkDetailHero.tsx (/work/[slug]
  * hero band), both driven by the same `study.type` value.
  */
 export interface ICaseStudyChipProps {

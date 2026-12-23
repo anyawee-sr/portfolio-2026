@@ -56,8 +56,8 @@ export function Header() {
 
     // Deliberately not resetting activeHash here. On pages without these
     // sections (e.g. `/work/[slug]`), this lets activeHash keep whatever
-    // value it already had: still "work" if the user navigated in from a
-    // Work card on the landing page (so the highlight persists), or still
+    // value it already had: still "case-studies" if the user navigated in
+    // from a case study card on the landing page (so the highlight persists), or still
     // null if they loaded the detail page directly (so nothing highlights).
     if (sections.length === 0) {
       return;

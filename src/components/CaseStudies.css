@@ -1,0 +1,25 @@
+/* CaseStudies.css — wired via @import in globals.css, not imported by
+   CaseStudies.tsx — see globals manifest.
+
+   Desktop stagger for <CaseStudyCardReveal>'s `animate-rise-in` (and
+   `animate-settle`, which picks up the same delays): from `md`
+   up the whole fan enters the viewport together, so each card waits a
+   beat after the one before it. Below `md` the cards stack vertically
+   and each one arrives on its own as you scroll, so there's nothing to
+   stagger against — no delay there. Same positional `:nth-child`
+   approach as Header.css's menu badges. One rule per card — add one
+   here whenever a case study is added. */
+@variant md {
+  .case-study-card-reveal:nth-child(2) {
+    animation-delay: 90ms;
+  }
+  .case-study-card-reveal:nth-child(3) {
+    animation-delay: 180ms;
+  }
+  .case-study-card-reveal:nth-child(4) {
+    animation-delay: 270ms;
+  }
+  .case-study-card-reveal:nth-child(5) {
+    animation-delay: 360ms;
+  }
+}

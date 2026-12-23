@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/cn";
 
-export interface IWorkCardRevealProps {
+export interface ICaseStudyCardRevealProps {
   children: React.ReactNode;
 }
 
@@ -12,7 +12,7 @@ const REVEAL_THRESHOLD = 0.3;
 
 type RevealState = "shown" | "waiting" | "revealing" | "settling";
 
-/** The `<li>` around each card in <Work>: plays the shared `rise-in`
+/** The `<li>` around each card in <CaseStudies>: plays the shared `rise-in`
  * bounce once, the first time the card scrolls into view, so the
  * otherwise-static fan reads as something you can pick up and click.
  *
@@ -24,7 +24,7 @@ type RevealState = "shown" | "waiting" | "revealing" | "settling";
  * already be showing on its way to the threshold, and rise-in's
  * `opacity: 0` start frame would make it blink out and back in. A card
  * already on screen at the first report (tall viewport, refresh
- * mid-page, `/#work`) can't rise in for the same reason, so it plays
+ * mid-page, `/#case-studies`) can't rise in for the same reason, so it plays
  * `settle` instead — the same bounce in place, with no fade.
  *
  * The animation lives on this `<li>`, never on <CaseStudyCard>: rise-in
@@ -36,8 +36,8 @@ type RevealState = "shown" | "waiting" | "revealing" | "settling";
  * follows DOM order, which already matches CARD_LAYOUTS' ascending
  * z-index. Keep it that way if the layouts change.
  *
- * Desktop stagger delay lives in Work.css (`:nth-child`). */
-export function WorkCardReveal({ children }: IWorkCardRevealProps) {
+ * Desktop stagger delay lives in CaseStudies.css (`:nth-child`). */
+export function CaseStudyCardReveal({ children }: ICaseStudyCardRevealProps) {
   const itemRef = useRef<HTMLLIElement>(null);
   const [revealState, setRevealState] = useState<RevealState>("shown");
 
@@ -82,7 +82,7 @@ export function WorkCardReveal({ children }: IWorkCardRevealProps) {
     <li
       ref={itemRef}
       className={cn(
-        "work-card-reveal",
+        "case-study-card-reveal",
         revealState === "waiting" && "opacity-0",
         revealState === "revealing" && "animate-rise-in",
         revealState === "settling" && "animate-settle",
