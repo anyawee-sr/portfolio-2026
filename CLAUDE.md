@@ -59,6 +59,7 @@ typography มาจาก `type-*` utility เท่านั้น ถ้า�
 | `type-body-s`  | 10px    | 600     | eyebrow                |
 | `type-label`   | 12px    | 700     | label (tracking กว้าง) |
 | `type-caption` | 11px    | 700     | คำบรรยาย               |
+| `type-tagline` | 40→80px | 400     | About Me tagline (ลายมือ), Work section `<h2>` |
 | `type-scrawl` / `type-scrawl-l`     | 92px / 120px | 400 | 404 card ตัวเลข `404` |
 | `type-scribble` / `type-scribble-l` | 56px / 64px  | 400 | 404 card headline     |
 | `type-backdrop` | 7.9cqw  | 400     | ลายมือพื้นหลัง Work section (ต้องอยู่ใน `@container`) |

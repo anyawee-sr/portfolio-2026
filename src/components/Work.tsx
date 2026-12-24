@@ -55,7 +55,7 @@ export function Work() {
       <div className="px-4 pt-24 pb-12 lg:px-11 pinned:sticky pinned:top-0 pinned:h-screen pinned:pt-30 pinned:pb-10">
         <div className="pinned:grid pinned:h-full pinned:grid-cols-2 pinned:gap-12">
           <div className="flex max-w-100 flex-col gap-5 sm:max-w-115 md:max-w-140 md:px-11 lg:px-0">
-            <h2 id="work-title" className="type-display mb-2 text-text-primary">
+            <h2 id="work-title" className="type-tagline mb-2 text-text-primary">
               {workIntro.title}
             </h2>
             <h3 className="type-h3 uppercase text-brand">
