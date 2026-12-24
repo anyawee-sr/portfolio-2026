@@ -1,0 +1,335 @@
+/* Work.css — wired via @import in globals.css, not imported by Work.tsx
+   — see globals manifest.
+
+   Geometry that has no Tailwind equivalent: each device frame's screen
+   box, the per-preset device sizes/tilts/overlaps, star placement, and
+   the pinned layout's scroll length + enter motion. Layout and colour
+   stay as utilities in the .tsx files. */
+
+/* ---------- Device frames (ui/DeviceFrame.tsx) ----------
+   Screen box per frame, in % of the frame — measured from the pale-blue
+   screen rect in each public/images/work/frames/*.svg. The caller sets
+   the frame's height (or width); aspect-ratio fills in the other. */
+.device-frame {
+  position: relative;
+  flex: none;
+}
+
+.device-frame__screen {
+  position: absolute;
+  overflow: hidden;
+}
+
+.device-frame--mobile {
+  aspect-ratio: 467 / 920;
+}
+.device-frame--mobile .device-frame__screen {
+  left: 7.066%;
+  top: 3.37%;
+  width: 83.512%;
+  height: 91.957%;
+  border-radius: 11.28% / 5.2%;
+}
+
+/* separate from the screenshot so the notch stays on top of it */
+.device-frame__notch {
+  position: absolute;
+  left: 38.115%;
+  top: 4.674%;
+  width: 21.199%;
+  height: 3.043%;
+  border-radius: 999px;
+}
+
+.device-frame--desktop {
+  aspect-ratio: 640 / 560;
+}
+.device-frame--desktop .device-frame__screen {
+  left: 5.156%;
+  top: 4.286%;
+  width: 89.219%;
+  height: 63.728%;
+  border-radius: 1.75% / 2.8%;
+}
+
+.device-frame--kiosk-v {
+  aspect-ratio: 300 / 615;
+}
+.device-frame--kiosk-v .device-frame__screen {
+  left: 10.667%;
+  top: 3.902%;
+  width: 78.667%;
+  height: 68.13%;
+  border-radius: 4.24% / 2.39%;
+}
+
+/* the screen is drawn tilted back, so it's a trapezoid, not a rect */
+.device-frame--kiosk-h {
+  aspect-ratio: 1 / 1;
+}
+.device-frame--kiosk-h .device-frame__screen {
+  left: 8.571%;
+  top: 12.857%;
+  width: 82.679%;
+  height: 36.071%;
+  clip-path: polygon(3.67% 1.98%, 95.68% 0%, 100% 99%, 0% 100%);
+}
+
+/* ---------- Carousel strip (WorkStage.tsx) ----------
+   No scrollbar: the next slide peeking in at the edge says "swipe", and
+   the strip itself is a tab stop for arrow-key scrolling. */
+.work-stage {
+  scrollbar-width: none;
+}
+.work-stage::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Slide ---------- */
+/* bottom inset = room left for the caption: one or two lines here, more
+   breathing room once pinned */
+.work-slide__bg,
+.work-slide__devices {
+  position: absolute;
+  inset: 0 0 3.5rem;
+}
+
+.work-slide__bg {
+  overflow: hidden;
+  padding-top: 2cqw;
+  white-space: nowrap;
+}
+
+.work-slide__devices {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.work-slide__caption {
+  position: absolute;
+  inset: auto 0 0;
+  min-height: 2.5rem;
+  text-align: center;
+}
+
+/* Every device bobs on a loop, each a third of a cycle apart. Tilt is
+   multiplied by --flip so a flipped slide leans the other way. */
+.work-slide__device {
+  height: var(--device-h);
+  rotate: calc(var(--device-tilt) * var(--flip, 1));
+  animation: work-bob 6s ease-in-out infinite;
+}
+.work-slide__device:nth-child(2) {
+  margin-left: var(--device-overlap);
+  animation-delay: -2s;
+}
+.work-slide__device:nth-child(3) {
+  margin-left: var(--device-overlap);
+  animation-delay: -4s;
+}
+
+.work-slide__star {
+  position: absolute;
+  width: var(--star-size);
+  height: auto;
+  transform: rotate(var(--star-spin, 0deg));
+  animation: work-twinkle 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.work-slide__star--1 {
+  left: var(--star-1-x);
+  top: var(--star-1-y);
+  --star-size: var(--star-1-size);
+}
+.work-slide__star--2 {
+  right: var(--star-2-x);
+  top: var(--star-2-y);
+  --star-size: var(--star-2-size);
+  --star-spin: var(--star-2-spin);
+  animation-delay: var(--star-2-delay);
+}
+
+/* Mirror every other project: devices swap sides (the overlap moves to
+   the other edge with them), tilts invert, stars swap sides. */
+.work-slide--flip {
+  --flip: -1;
+}
+.work-slide--flip .work-slide__devices {
+  flex-direction: row-reverse;
+}
+.work-slide--flip .work-slide__device:nth-child(n + 2) {
+  margin-left: 0;
+  margin-right: var(--device-overlap);
+}
+.work-slide--flip .work-slide__star--1 {
+  left: auto;
+  right: var(--star-1-x);
+}
+.work-slide--flip .work-slide__star--2 {
+  right: auto;
+  left: var(--star-2-x);
+}
+
+/* ---------- Presets (src/data/work.ts → WORK_PRESET_DEVICES) ----------
+   Heights: `cqw` = % of the slide's width, `%` = of the device row's
+   height. min() of the two keeps tall devices inside a short slide. */
+.work-slide--kiosk-h-mobile {
+  --star-1-x: 6%;
+  --star-1-y: 14%;
+  --star-1-size: 6cqw;
+  --star-2-x: 8%;
+  --star-2-y: 38%;
+  --star-2-size: 4cqw;
+  --star-2-spin: 160deg;
+  --star-2-delay: -2s;
+}
+.work-slide--kiosk-h-mobile .work-slide__device:nth-child(1) {
+  --device-h: min(72cqw, 86%);
+  --device-tilt: -2deg;
+}
+.work-slide--kiosk-h-mobile .work-slide__device:nth-child(2) {
+  --device-h: min(50cqw, 56%);
+  --device-tilt: 4deg;
+  --device-overlap: -12cqw;
+}
+
+.work-slide--kiosk-v-mobile {
+  --star-1-x: 14%;
+  --star-1-y: 18%;
+  --star-1-size: 6cqw;
+  --star-2-x: 12%;
+  --star-2-y: 44%;
+  --star-2-size: 4cqw;
+  --star-2-spin: 140deg;
+  --star-2-delay: -1.6s;
+}
+.work-slide--kiosk-v-mobile .work-slide__device:nth-child(1) {
+  --device-h: min(84cqw, 94%);
+  --device-tilt: -2deg;
+}
+.work-slide--kiosk-v-mobile .work-slide__device:nth-child(2) {
+  --device-h: min(56cqw, 62%);
+  --device-tilt: 5deg;
+  --device-overlap: -9cqw;
+}
+
+.work-slide--web-kiosk-v {
+  --star-1-x: 4%;
+  --star-1-y: 30%;
+  --star-1-size: 5cqw;
+  --star-2-x: 16%;
+  --star-2-y: 8%;
+  --star-2-size: 6cqw;
+  --star-2-spin: 150deg;
+  --star-2-delay: -2.4s;
+}
+.work-slide--web-kiosk-v .work-slide__device:nth-child(1) {
+  --device-h: min(47cqw, 56%);
+  --device-tilt: -2deg;
+}
+.work-slide--web-kiosk-v .work-slide__device:nth-child(2) {
+  --device-h: min(72cqw, 86%);
+  --device-tilt: 2deg;
+  --device-overlap: -6cqw;
+}
+.work-slide--web-kiosk-v .work-slide__device:nth-child(3) {
+  --device-h: min(44cqw, 50%);
+  --device-tilt: -5deg;
+  --device-overlap: -10cqw;
+}
+
+@keyframes work-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -0.625rem;
+  }
+}
+
+@keyframes work-twinkle {
+  0%,
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+  50% {
+    scale: 1.3;
+    rotate: 20deg;
+  }
+}
+
+/* ---------- Pinned (WorkStage.tsx's matchMedia mirrors `pinned:`) ----------
+   The section is one viewport tall plus one 70vh scroll step per extra
+   project; the panel inside sticks for that whole run (Work.tsx), and
+   the slides stack in place, one visible at a time.
+   Hidden slides go `visibility: hidden` after their fade-out, so nothing
+   in them can be reached while they're invisible. */
+@variant pinned {
+  .work {
+    height: calc(100vh + (var(--work-count) - 1) * 70vh);
+  }
+
+  /* intro : stage = 40 : 60 — fr splits what's left after the gap, so
+     the ratio holds exactly (grid-cols-5 + col-span-2/3 would skew it by
+     the gaps inside each span). minmax(0, …) lets long copy wrap instead
+     of pushing a column wider than its share. */
+  .work-cols {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .work-slide__bg,
+  .work-slide__devices {
+    bottom: 6.5rem;
+  }
+
+  .work-slide__caption {
+    min-height: 5rem;
+    text-align: right;
+  }
+
+  .work-slide {
+    visibility: hidden;
+    transition: visibility 0s 0.7s;
+  }
+  .work-slide[data-active] {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .work-slide__device {
+    opacity: 0;
+    transform: translateY(4.5rem) scale(0.96);
+    transition:
+      opacity 0.5s ease,
+      transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .work-slide[data-active] .work-slide__device {
+    opacity: 1;
+    transform: none;
+  }
+  .work-slide[data-active] .work-slide__device:nth-child(2) {
+    transition-delay: 0.12s;
+  }
+  .work-slide[data-active] .work-slide__device:nth-child(3) {
+    transition-delay: 0.24s;
+  }
+
+  .work-slide__bg,
+  .work-slide__caption,
+  .work-slide__star {
+    opacity: 0;
+    transition:
+      opacity 0.6s ease,
+      translate 1.2s ease;
+  }
+  .work-slide__bg {
+    translate: 3.5rem 0;
+  }
+  .work-slide[data-active] :is(.work-slide__bg, .work-slide__caption, .work-slide__star) {
+    opacity: 1;
+    translate: none;
+  }
+}

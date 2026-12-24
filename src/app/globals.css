@@ -7,6 +7,7 @@
    CSS via JS would sit outside that graph and lose @utility support. ── */
 @import "../components/Header.css";
 @import "../components/AboutMe.css";
+@import "../components/Work.css";
 @import "../components/CaseStudies.css";
 
 /* ============================================================
@@ -247,6 +248,22 @@
   line-height: 1.05;
   font-weight: 400;
   text-wrap: balance;
+}
+
+/* BACKDROP — the Work section's decorative handwriting behind each
+   project's devices. Sized in `cqw`, not rem or clamp(): it tracks the
+   slide (an `@container`), whose width swings from a ~270px carousel
+   card to half a wide desktop — the rows have to fill whichever it is.
+   Pair with `font-handwriting`; it's aria-hidden decoration, never
+   copy anyone needs to read. 7.9cqw is sized to the longest `bgText` in
+   src/data/work.ts: a 14-character row ("FASHION ISLAND") measures 92% of
+   the slide, so 14 is the cap. Fixed on purpose — the project list rarely
+   changes; if the longest name changes, re-measure and update this. */
+@utility type-backdrop {
+  font-size: 7.9cqw;
+  line-height: 1.25;
+  letter-spacing: 0.42em;
+  font-weight: 400;
 }
 
 @utility type-code {

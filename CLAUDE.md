@@ -61,6 +61,7 @@ typography มาจาก `type-*` utility เท่านั้น ถ้า�
 | `type-caption` | 11px    | 700     | คำบรรยาย               |
 | `type-scrawl` / `type-scrawl-l`     | 92px / 120px | 400 | 404 card ตัวเลข `404` |
 | `type-scribble` / `type-scribble-l` | 56px / 64px  | 400 | 404 card headline     |
+| `type-backdrop` | 7.9cqw  | 400     | ลายมือพื้นหลัง Work section (ต้องอยู่ใน `@container`) |
 
 ขนาดที่เป็นช่วง (`48→96px` ฯลฯ) คือ `clamp()` ที่ฝังอยู่ **ในตัว utility เอง** — ไล่ตามความกว้างจอลื่นๆ อัตโนมัติ ไม่ต้องเติม `md:` ที่ component ทุกจุด ยังมี `text-wrap: balance` ผูกอยู่แล้วด้วย (ดูกฎข้อ 4)
 
