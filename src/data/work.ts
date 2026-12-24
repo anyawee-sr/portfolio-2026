@@ -48,7 +48,10 @@ export const workProjects: IWorkProject[] = [
     venueType: "mall",
     bgText: "Iconsiam",
     preset: "kiosk-h-mobile",
-    screens: {},
+    screens: {
+      "kiosk-h": "/images/work/iconsiam/kiosk-h.webp",
+      mobile: "/images/work/iconsiam/mobile.webp",
+    },
   },
   {
     id: "one-bkk",
@@ -56,7 +59,10 @@ export const workProjects: IWorkProject[] = [
     venueType: "mall",
     bgText: "One Bangkok",
     preset: "kiosk-v-mobile",
-    screens: {},
+    screens: {
+      "kiosk-v": "/images/work/one-bkk/kiosk-v.webp",
+      mobile: "/images/work/one-bkk/mobile.webp",
+    },
   },
   {
     id: "fashion-island",
@@ -64,7 +70,11 @@ export const workProjects: IWorkProject[] = [
     venueType: "mall",
     bgText: "Fashion Island",
     preset: "web-kiosk-v",
-    screens: {},
+    screens: {
+      desktop: "/images/work/fashion-island/desktop.webp",
+      "kiosk-v": "/images/work/fashion-island/kiosk-v.webp",
+      mobile: "/images/work/fashion-island/mobile.webp",
+    },
   },
   {
     id: "emdistrict",
@@ -72,7 +82,10 @@ export const workProjects: IWorkProject[] = [
     venueType: "mall",
     bgText: "EM District",
     preset: "kiosk-h-mobile",
-    screens: {},
+    screens: {
+      "kiosk-h": "/images/work/emdistrict/kiosk-h.webp",
+      mobile: "/images/work/emdistrict/mobile.webp",
+    },
   },
   {
     id: "happitat",
@@ -80,7 +93,10 @@ export const workProjects: IWorkProject[] = [
     venueType: "mall",
     bgText: "Happitat",
     preset: "kiosk-v-mobile",
-    screens: {},
+    screens: {
+      "kiosk-v": "/images/work/happitat/kiosk-v.webp",
+      mobile: "/images/work/happitat/mobile.webp",
+    },
   },
   {
     id: "the-mall",
@@ -88,7 +104,10 @@ export const workProjects: IWorkProject[] = [
     venueType: "mall",
     bgText: "The Mall M6",
     preset: "kiosk-h-mobile",
-    screens: {},
+    screens: {
+      "kiosk-h": "/images/work/the-mall/kiosk-h.webp",
+      mobile: "/images/work/the-mall/mobile.webp",
+    },
   },
   {
     id: "satit",
@@ -96,6 +115,9 @@ export const workProjects: IWorkProject[] = [
     venueType: "school",
     bgText: "Satit Chula",
     preset: "kiosk-v-mobile",
-    screens: {},
+    screens: {
+      "kiosk-v": "/images/work/satit/kiosk-v.webp",
+      mobile: "/images/work/satit/mobile.webp",
+    },
   },
 ];
