@@ -271,15 +271,6 @@
   .work {
     height: calc(100vh + (var(--work-count) - 1) * 70vh);
   }
-
-  /* intro : stage = 40 : 60 — fr splits what's left after the gap, so
-     the ratio holds exactly (grid-cols-5 + col-span-2/3 would skew it by
-     the gaps inside each span). minmax(0, …) lets long copy wrap instead
-     of pushing a column wider than its share. */
-  .work-cols {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  }
-
   .work-slide__bg,
   .work-slide__devices {
     bottom: 6.5rem;

@@ -46,9 +46,9 @@ export function Work() {
       // Work.css sizes the pinned section's scroll length from this
       style={{ "--work-count": workProjects.length } as CSSProperties}
     >
-      <div className="px-4 pt-24 pb-12 lg:px-11 pinned:sticky pinned:top-0 pinned:h-screen pinned:pb-10">
-        <div className="work-cols pinned:grid pinned:h-full pinned:gap-12">
-          <div className="flex max-w-160 flex-col gap-5 pinned:max-w-none pinned:justify-center">
+      <div className="px-4 pt-24 pb-12 lg:px-11 pinned:sticky pinned:top-0 pinned:h-screen pinned:pt-30 pinned:pb-10">
+        <div className="pinned:grid pinned:h-full pinned:grid-cols-2 pinned:gap-12">
+          <div className="flex max-w-100 flex-col gap-5 sm:max-w-115 md:max-w-140 md:px-11 lg:px-0">
             <h2 id="work-title" className="type-display mb-2 text-text-primary">
               {workIntro.title}
             </h2>
