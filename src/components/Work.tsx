@@ -45,7 +45,10 @@ export function Work() {
       // nav click never animates through a panel that holds still
       data-scroll-pin
       aria-labelledby="work-title"
-      className="work scroll-mt-20 overflow-x-clip bg-surface-accent"
+      // pinned: land exactly where the panel starts to stick — the usual
+      // header-height margin would leave 80px of plain scrolling before the
+      // pin kicks in (the panel's own top padding already clears the header)
+      className="work scroll-mt-20 overflow-x-clip bg-surface-accent pinned:scroll-mt-0"
       // Work.css sizes the pinned section's scroll length from this
       style={{ "--work-count": workProjects.length } as CSSProperties}
     >

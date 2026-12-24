@@ -64,13 +64,16 @@ function collapsePinnedRuns(fromY: number, toY: number): ICollapsedPin[] {
 
 /** Undo `collapsePinnedRuns`. Restoring height under the viewport's top
  * pushes the content on screen down by `delta`, so scroll down by the same
- * amount in the same frame. */
+ * amount in the same frame. Landing on the section's own top (the Work nav
+ * link) counts as "not under" it — scroll positions come back fractional,
+ * so a 1px tolerance keeps that case at the start of the pinned run instead
+ * of jumping to its end. */
 function restorePinnedRuns(collapsed: ICollapsedPin[]) {
   for (const { section, top, delta } of [...collapsed].reverse()) {
     const y = window.scrollY;
     section.style.removeProperty("height");
 
-    if (y > top) {
+    if (y > top + 1) {
       window.scrollTo({ top: y + delta });
     }
   }
