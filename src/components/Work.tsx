@@ -1,86 +1,90 @@
-import { caseStudies } from "@/data/caseStudies";
-import type { Link } from "@/data/types";
+import type { CSSProperties } from "react";
 
-import { cn } from "@/lib/cn";
+import {
+  WORK_PRESET_DEVICES,
+  workIntro,
+  workProjects,
+  type IWorkProject,
+  type TDevice,
+} from "@/data/work";
 
-import { CaseStudyCard } from "@/components/CaseStudyCard";
-import { WorkCardReveal } from "@/components/WorkCardReveal";
-import { ArrowRightIcon } from "@/components/ui/ArrowRightIcon";
-import { Pill } from "@/components/ui/Pill";
+import { WorkStage } from "@/components/WorkStage";
 
-const viewAllLink: Link = {
-  type: "internal",
-  label: "View all",
-  to: "workAll",
+/** How each device reads in a sentence — the sr-only list's wording. */
+const DEVICE_PHRASE: Record<TDevice, string> = {
+  mobile: "a phone",
+  desktop: "a desktop browser",
+  "kiosk-v": "a vertical kiosk",
+  "kiosk-h": "a horizontal kiosk",
 };
 
-const CARD_LAYOUTS = [
-  {
-    rotation: "-rotate-6",
-    stackMobile: "-translate-x-4 sm:translate-x-0",
-    fanLg: "lg:translate-y-8 lg:z-10",
-  },
-  {
-    rotation: "rotate-3",
-    stackMobile: "translate-x-4 -mt-12 z-20 sm:translate-x-0 sm:mt-0 sm:z-auto",
-    fanLg: "lg:-ml-10 lg:-translate-y-4 lg:z-20",
-  },
-  {
-    rotation: "-rotate-3 sm:rotate-6 md:-rotate-3",
-    stackMobile:
-      "-translate-x-4 -mt-12 z-30 sm:translate-x-0 sm:mt-0 sm:z-auto",
-    fanLg: "lg:-ml-10 lg:-translate-y-6 lg:z-30",
-  },
-  {
-    rotation: "rotate-6 sm:-rotate-3 md:rotate-6",
-    stackMobile: "translate-x-4 -mt-12 z-40 sm:translate-x-0 sm:mt-0 sm:z-auto",
-    fanLg: "lg:-ml-10 lg:-translate-y-3 lg:z-40",
-  },
-];
+const VENUE_LABEL: Record<IWorkProject["venueType"], string> = {
+  mall: "Mall",
+  school: "School",
+};
+
+function joinPhrases(phrases: string[]) {
+  return phrases.length < 3
+    ? phrases.join(" and ")
+    : `${phrases.slice(0, -1).join(", ")} and ${phrases.at(-1)}`;
+}
+
+/** "Satit Chula — School, shown on a vertical kiosk and a phone" */
+function describeProject(project: IWorkProject) {
+  const devices = WORK_PRESET_DEVICES[project.preset].map(
+    (device) => DEVICE_PHRASE[device],
+  );
+  return `${project.name} — ${VENUE_LABEL[project.venueType]}, shown on ${joinPhrases(devices)}`;
+}
 
 export function Work() {
   return (
     <section
       id="work"
+      // smoothScrollTo collapses the pinned run while scrolling past it, so a
+      // nav click never animates through a panel that holds still
+      data-scroll-pin
       aria-labelledby="work-title"
-      className="scroll-mt-20 overflow-x-hidden bg-surface-accent px-4 py-16 md:px-11 md:py-20"
+      // pinned: land exactly where the panel starts to stick — the usual
+      // header-height margin would leave 80px of plain scrolling before the
+      // pin kicks in (the panel's own top padding already clears the header)
+      className="work scroll-mt-20 overflow-x-clip bg-surface-accent pinned:scroll-mt-0"
+      // Work.css sizes the pinned section's scroll length from this
+      style={{ "--work-count": workProjects.length } as CSSProperties}
     >
-      <h2 id="work-title" className="sr-only">
-        Work
-      </h2>
+      <div className="px-4 pt-24 pb-12 lg:px-11 pinned:sticky pinned:top-0 pinned:h-screen pinned:pt-30 pinned:pb-10">
+        <div className="pinned:grid pinned:h-full pinned:grid-cols-2 pinned:gap-12">
+          <div className="flex max-w-100 flex-col gap-5 sm:max-w-115 md:max-w-140 md:px-11 lg:px-0">
+            <h2 id="work-title" className="type-tagline mb-2 text-text-primary">
+              {workIntro.title}
+            </h2>
+            <h3 className="type-h3 uppercase text-brand">
+              {workIntro.product}
+            </h3>
+            <p className="type-body-m text-text-primary">
+              {workIntro.description}
+            </p>
+            <h4 className="type-h4 uppercase text-text-primary">
+              {workIntro.roleTitle}
+            </h4>
+            {workIntro.role.map((paragraph) => (
+              <p key={paragraph} className="type-body-m text-text-primary">
+                {paragraph}
+              </p>
+            ))}
 
-      <div className="flex flex-col items-center gap-3.5">
-        <p className="type-body-m text-center font-bold text-brand">
-          from my work logs
-          <br />
-          notes, lessons, and small discoveries.
-        </p>
-        {/* TODO: will display when `/work` page is live */}
-        {/* <Pill
-          link={viewAllLink}
-          arrow={<ArrowRightIcon />}
-          className="-rotate-3"
-        /> */}
+            {/* The stage beside this is decorative and aria-hidden — this is
+                the same project list, in words. */}
+            <ul className="sr-only" aria-label="Projects">
+              {workProjects.map((project) => (
+                <li key={project.id}>{describeProject(project)}</li>
+              ))}
+            </ul>
+          </div>
+
+          <WorkStage projects={workProjects} />
+        </div>
       </div>
-
-      <ul className="mx-auto mt-12 grid max-w-290 grid-cols-1 items-center justify-items-center gap-x-4 gap-y-0 sm:grid-cols-2 sm:gap-y-8 md:mt-14 md:flex md:flex-row md:flex-wrap md:justify-center md:gap-6 lg:flex-nowrap lg:gap-0">
-        {caseStudies.map((study, i) => {
-          const layout = CARD_LAYOUTS[i % CARD_LAYOUTS.length];
-
-          return (
-            <WorkCardReveal key={study.slug}>
-              <CaseStudyCard
-                study={study}
-                className={cn(
-                  layout.rotation,
-                  layout.stackMobile,
-                  layout.fanLg,
-                )}
-              />
-            </WorkCardReveal>
-          );
-        })}
-      </ul>
     </section>
   );
 }

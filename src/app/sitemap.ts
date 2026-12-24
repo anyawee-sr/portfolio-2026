@@ -12,7 +12,7 @@ export const dynamic = "force-static";
  * จาก `siteUrl` (SSoT เดียวกับ `metadataBase` ใน `layout.tsx`)
  *
  * ใส่ trailing slash ให้ตรงกับ `trailingSlash: true` ใน `next.config.ts` —
- * โดเมนจริงเสิร์ฟ `/work/<slug>/` ถ้า sitemap ชี้ path ไม่มี slash crawler
+ * โดเมนจริงเสิร์ฟ `/case-studies/<slug>/` ถ้า sitemap ชี้ path ไม่มี slash crawler
  * จะโดน redirect 1 hop ทุก URL
  *
  * ไม่ใส่ `lastModified` — `caseStudies` ไม่มีวันที่จริงต่อรายการ การยัด
@@ -21,7 +21,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
-    ...caseStudies.map((study) => `/work/${study.slug}/`),
+    ...caseStudies.map((study) => `/case-studies/${study.slug}/`),
     "/privacy/",
     "/work/loop-parts/privacy/",
   ];

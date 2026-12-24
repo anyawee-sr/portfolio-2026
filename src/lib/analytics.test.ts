@@ -38,13 +38,13 @@ describe("trackAttrs", () => {
   it("sets data-track-<key> for every param", () => {
     const attrs = trackAttrs("case_study_open", {
       slug: "new-member-on-the-map",
-      location: "work_grid",
+      location: "case_studies_grid",
     });
 
     expect(attrs).toEqual({
       "data-track": "case_study_open",
       "data-track-slug": "new-member-on-the-map",
-      "data-track-location": "work_grid",
+      "data-track-location": "case_studies_grid",
     });
   });
 });

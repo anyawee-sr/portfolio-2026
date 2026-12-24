@@ -1,21 +1,369 @@
-/* Work.css — wired via @import in globals.css, not imported by
-   Work.tsx — see globals manifest.
+/* Work.css — wired via @import in globals.css, not imported by Work.tsx
+   — see globals manifest.
 
-   Desktop stagger for <WorkCardReveal>'s `animate-rise-in` (and
-   `animate-settle`, which picks up the same delays): from `md`
-   up the whole fan enters the viewport together, so each card waits a
-   beat after the one before it. Below `md` the cards stack vertically
-   and each one arrives on its own as you scroll, so there's nothing to
-   stagger against — no delay there. Same positional `:nth-child`
-   approach as Header.css's menu badges. */
-@variant md {
-  .work-card-reveal:nth-child(2) {
-    animation-delay: 90ms;
+   Geometry that has no Tailwind equivalent: each device frame's screen
+   box, the per-preset device sizes/tilts/overlaps, star placement, and
+   the pinned layout's scroll length + enter motion. Layout and colour
+   stay as utilities in the .tsx files. */
+
+/* ---------- Device frames (ui/DeviceFrame.tsx) ----------
+   Screen box per frame, in % of the frame — measured from the pale-blue
+   screen rect in each public/images/work/frames/*.svg. The caller sets
+   the frame's height (or width); aspect-ratio fills in the other. */
+.device-frame {
+  position: relative;
+  flex: none;
+}
+
+.device-frame__screen {
+  position: absolute;
+  overflow: hidden;
+  container-type: size;
+}
+
+.device-frame__shot {
+  width: 100%;
+  height: 100%;
+}
+
+/* A faint shadow just inside the screen edge, so the screen reads as set
+   into the bezel instead of a flat sticker — and the white edges most
+   app screens have don't butt straight against the frame. On a layer
+   above the shot: an inset box-shadow on the screen itself would be
+   painted under the image. Sized in `cqmin` so it's the same share of
+   the screen at every frame size. */
+.device-frame__screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 3cqmin var(--screen-shadow-tint);
+  pointer-events: none;
+}
+
+.device-frame--mobile {
+  aspect-ratio: 467 / 920;
+}
+.device-frame--mobile .device-frame__screen {
+  left: 7.066%;
+  top: 3.37%;
+  width: 83.512%;
+  height: 91.957%;
+  border-radius: 11.28% / 5.2%;
+}
+
+.device-frame--desktop {
+  aspect-ratio: 640 / 560;
+}
+.device-frame--desktop .device-frame__screen {
+  left: 5.156%;
+  top: 4.286%;
+  width: 89.219%;
+  height: 63.728%;
+  border-radius: 1.75% / 2.8%;
+}
+
+.device-frame--kiosk-v {
+  aspect-ratio: 300 / 615;
+}
+.device-frame--kiosk-v .device-frame__screen {
+  left: 10.667%;
+  top: 3.902%;
+  width: 78.667%;
+  height: 68.13%;
+  border-radius: 4.24% / 2.39%;
+}
+
+/* the screen is drawn tilted back, so it's a trapezoid, not a rect */
+.device-frame--kiosk-h {
+  aspect-ratio: 1 / 1;
+}
+.device-frame--kiosk-h .device-frame__screen {
+  left: 8.571%;
+  top: 12.857%;
+  width: 82.857%;
+  height: 36.071%;
+  /* rounded trapezoid — clip-path: polygon() can't round corners; the
+     mask SVG is stretched to the box, which keeps the frame's aspect */
+  mask: url("/images/work/frames/kiosk-h-screen.svg") center / 100% 100%
+    no-repeat;
+}
+
+/* Warp the 16:9 shot into that trapezoid in real perspective, so the
+   whole screen shows and the top recedes — instead of stretching it to
+   the box and clipping the corners off. The trapezoid's top edge is
+   92% of its bottom (427 / 464 in kiosk-h.svg, r ≈ 0.9203), so tilting
+   the shot back 20° around its bottom edge needs:
+     height      = (1 / r) / cos 20°            ≈ 115.64% of the box
+     perspective = height · sin 20° / (1/r − 1) ≈ 456.4% of the box
+   which lands the top edge back on the box's top at exactly 92% width.
+   Both are in `cqh` (the screen box is a size container), so the warp
+   is identical at every frame size. The mask above rounds the corners and
+   trims the sub-pixel slivers left at the two top corners. The inner-
+   shadow layer gets the same warp, so its edges follow the trapezoid. */
+.device-frame--kiosk-h .device-frame__shot,
+.device-frame--kiosk-h .device-frame__screen::after {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  height: 115.64cqh;
+  transform-origin: 50% 100%;
+  transform: perspective(456.4cqh) rotateX(20deg);
+}
+
+/* ---------- Carousel strip (WorkStage.tsx) ----------
+   No scrollbar: the next slide peeking in at the edge says "swipe", and
+   the strip itself is a tab stop for arrow-key scrolling. */
+.work-stage {
+  scrollbar-width: none;
+}
+.work-stage::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Slide ---------- */
+/* bottom inset = room left for the caption: one or two lines here, more
+   breathing room once pinned */
+.work-slide__bg,
+.work-slide__devices {
+  position: absolute;
+  inset: 0 0 3.5rem;
+}
+
+/* The rows are a fixed count, but the area's height depends on the
+   slide's aspect — on a wide, short slide the last visible row gets cut
+   mid-letter. Fading the bottom ~30% out lets that row dissolve behind
+   the devices instead of ending on a hard edge, at any slide size. The
+   gradient only drives the mask's alpha; its colours never show. */
+.work-slide__bg {
+  overflow: hidden;
+  padding-top: 2cqw;
+  white-space: nowrap;
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
+}
+
+.work-slide__devices {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.work-slide__caption {
+  position: absolute;
+  inset: auto 0 0;
+  min-height: 2.5rem;
+  text-align: center;
+}
+
+/* Every device bobs on a loop, each a third of a cycle apart. Tilt is
+   multiplied by --flip so a flipped slide leans the other way. */
+.work-slide__device {
+  height: var(--device-h);
+  rotate: calc(var(--device-tilt) * var(--flip, 1));
+  animation: work-bob 6s ease-in-out infinite;
+}
+.work-slide__device:nth-child(2) {
+  margin-left: var(--device-overlap);
+  animation-delay: -2s;
+}
+.work-slide__device:nth-child(3) {
+  margin-left: var(--device-overlap);
+  animation-delay: -4s;
+}
+
+.work-slide__star {
+  position: absolute;
+  width: var(--star-size);
+  height: auto;
+  transform: rotate(var(--star-spin, 0deg));
+  animation: work-twinkle 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.work-slide__star--1 {
+  left: var(--star-1-x);
+  top: var(--star-1-y);
+  --star-size: var(--star-1-size);
+}
+.work-slide__star--2 {
+  right: var(--star-2-x);
+  top: var(--star-2-y);
+  --star-size: var(--star-2-size);
+  --star-spin: var(--star-2-spin);
+  animation-delay: var(--star-2-delay);
+}
+
+/* Mirror every other project: devices swap sides (the overlap moves to
+   the other edge with them), tilts invert, stars swap sides. */
+.work-slide--flip {
+  --flip: -1;
+}
+.work-slide--flip .work-slide__devices {
+  flex-direction: row-reverse;
+}
+.work-slide--flip .work-slide__device:nth-child(n + 2) {
+  margin-left: 0;
+  margin-right: var(--device-overlap);
+}
+.work-slide--flip .work-slide__star--1 {
+  left: auto;
+  right: var(--star-1-x);
+}
+.work-slide--flip .work-slide__star--2 {
+  right: auto;
+  left: var(--star-2-x);
+}
+
+/* ---------- Presets (src/data/work.ts → WORK_PRESET_DEVICES) ----------
+   Heights: `cqw` = % of the slide's width, `%` = of the device row's
+   height. min() of the two keeps tall devices inside a short slide. */
+.work-slide--kiosk-h-mobile {
+  --star-1-x: 6%;
+  --star-1-y: 14%;
+  --star-1-size: 6cqw;
+  --star-2-x: 8%;
+  --star-2-y: 38%;
+  --star-2-size: 4cqw;
+  --star-2-spin: 160deg;
+  --star-2-delay: -2s;
+}
+.work-slide--kiosk-h-mobile .work-slide__device:nth-child(1) {
+  --device-h: min(72cqw, 86%);
+  --device-tilt: -2deg;
+}
+.work-slide--kiosk-h-mobile .work-slide__device:nth-child(2) {
+  --device-h: min(50cqw, 56%);
+  --device-tilt: 4deg;
+  --device-overlap: -12cqw;
+}
+
+.work-slide--kiosk-v-mobile {
+  --star-1-x: 14%;
+  --star-1-y: 18%;
+  --star-1-size: 6cqw;
+  --star-2-x: 12%;
+  --star-2-y: 44%;
+  --star-2-size: 4cqw;
+  --star-2-spin: 140deg;
+  --star-2-delay: -1.6s;
+}
+.work-slide--kiosk-v-mobile .work-slide__device:nth-child(1) {
+  --device-h: min(84cqw, 94%);
+  --device-tilt: -2deg;
+}
+.work-slide--kiosk-v-mobile .work-slide__device:nth-child(2) {
+  --device-h: min(56cqw, 62%);
+  --device-tilt: 5deg;
+  --device-overlap: -9cqw;
+}
+
+.work-slide--web-kiosk-v {
+  --star-1-x: 4%;
+  --star-1-y: 30%;
+  --star-1-size: 5cqw;
+  --star-2-x: 16%;
+  --star-2-y: 8%;
+  --star-2-size: 6cqw;
+  --star-2-spin: 150deg;
+  --star-2-delay: -2.4s;
+}
+.work-slide--web-kiosk-v .work-slide__device:nth-child(1) {
+  --device-h: min(47cqw, 56%);
+  --device-tilt: -2deg;
+}
+.work-slide--web-kiosk-v .work-slide__device:nth-child(2) {
+  --device-h: min(72cqw, 86%);
+  --device-tilt: 2deg;
+  --device-overlap: -6cqw;
+}
+.work-slide--web-kiosk-v .work-slide__device:nth-child(3) {
+  --device-h: min(44cqw, 50%);
+  --device-tilt: -5deg;
+  --device-overlap: -10cqw;
+}
+
+@keyframes work-bob {
+  0%,
+  100% {
+    translate: 0 0;
   }
-  .work-card-reveal:nth-child(3) {
-    animation-delay: 180ms;
+  50% {
+    translate: 0 -0.625rem;
   }
-  .work-card-reveal:nth-child(4) {
-    animation-delay: 270ms;
+}
+
+@keyframes work-twinkle {
+  0%,
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+  50% {
+    scale: 1.3;
+    rotate: 20deg;
+  }
+}
+
+/* ---------- Pinned (WorkStage.tsx's matchMedia mirrors `pinned:`) ----------
+   The section is one viewport tall plus one 70vh scroll step per extra
+   project; the panel inside sticks for that whole run (Work.tsx), and
+   the slides stack in place, one visible at a time.
+   Hidden slides go `visibility: hidden` after their fade-out, so nothing
+   in them can be reached while they're invisible. */
+@variant pinned {
+  .work {
+    height: calc(100vh + (var(--work-count) - 1) * 70vh);
+  }
+  .work-slide__bg,
+  .work-slide__devices {
+    bottom: 6.5rem;
+  }
+
+  .work-slide__caption {
+    min-height: 5rem;
+    text-align: right;
+  }
+
+  .work-slide {
+    visibility: hidden;
+    transition: visibility 0s 0.7s;
+  }
+  .work-slide[data-active] {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .work-slide__device {
+    opacity: 0;
+    transform: translateY(4.5rem) scale(0.96);
+    transition:
+      opacity 0.5s ease,
+      transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .work-slide[data-active] .work-slide__device {
+    opacity: 1;
+    transform: none;
+  }
+  .work-slide[data-active] .work-slide__device:nth-child(2) {
+    transition-delay: 0.12s;
+  }
+  .work-slide[data-active] .work-slide__device:nth-child(3) {
+    transition-delay: 0.24s;
+  }
+
+  .work-slide__bg,
+  .work-slide__caption,
+  .work-slide__star {
+    opacity: 0;
+    transition:
+      opacity 0.6s ease,
+      translate 1.2s ease;
+  }
+  .work-slide__bg {
+    translate: 3.5rem 0;
+  }
+  .work-slide[data-active] :is(.work-slide__bg, .work-slide__caption, .work-slide__star) {
+    opacity: 1;
+    translate: none;
   }
 }

@@ -1,4 +1,4 @@
-import { WorkCode } from "@/components/work-detail/WorkCode";
+import { CaseStudyCode } from "@/components/case-study-detail/CaseStudyCode";
 import { ProseLink } from "@/components/prose/ProseLink";
 import { ProseText } from "@/components/prose/ProseText";
 import { ProseSection } from "@/components/prose/ProseSection";
@@ -46,7 +46,7 @@ export function DataLayerNewEntity() {
             "Before touching any UI, the data contract had to exist. So schema and validator first. The fields came out of a team brainstorm — to name a few: a flag for whether the section shows up on the map, a flag for whether you can click it, a reference id for generating QR deep-links you can scan from a kiosk, and a keyword field for search. Everything gets validated with the same conventions as our existing content types, so the new entity just blends in with the rest of the system.",
           ]}
         />
-        <WorkCode
+        <CaseStudyCode
           code={`// Illustrative — not the real schema
 const sectionSchema = {
   name: i18nText().required(),

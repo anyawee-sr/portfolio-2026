@@ -1,9 +1,9 @@
-import { WorkCode } from "@/components/work-detail/WorkCode";
-import { WorkImage } from "@/components/work-detail/WorkImage";
+import { CaseStudyCode } from "@/components/case-study-detail/CaseStudyCode";
+import { CaseStudyImage } from "@/components/case-study-detail/CaseStudyImage";
 import { ProseLink } from "@/components/prose/ProseLink";
 import { ProseText } from "@/components/prose/ProseText";
 import { ProseSection } from "@/components/prose/ProseSection";
-import { WorkVideo } from "@/components/work-detail/WorkVideo";
+import { CaseStudyVideo } from "@/components/case-study-detail/CaseStudyVideo";
 
 export function NewMemberOnTheMap() {
   return (
@@ -22,9 +22,9 @@ export function NewMemberOnTheMap() {
             "Every section starts out backstage and only steps into the light when highlighted — whether the user taps it right on the map, or searches for it and selects it.",
           ]}
         />
-        <WorkVideo
-          src="/videos/work/new-member-on-the-map/section-highlight-on-tap.mp4"
-          poster="/images/work/new-member-on-the-map/section-highlight-on-tap-poster.webp"
+        <CaseStudyVideo
+          src="/videos/case-studies/new-member-on-the-map/section-highlight-on-tap.mp4"
+          poster="/images/case-studies/new-member-on-the-map/section-highlight-on-tap-poster.webp"
           label="Tapping an empty spot in a parking lot on the map: a hidden section lights up with a red outline and its detail sheet slides up."
           width={592}
           height={832}
@@ -49,7 +49,7 @@ export function NewMemberOnTheMap() {
             "This part was nearly all the way there before a teammate jumped in to carry it across the finish line — credit where credit's due 🙏",
           ]}
         />
-        <WorkCode
+        <CaseStudyCode
           code={`// Illustrative — not the real code
 function buildSectionMarker(section: Section) {
   return section?.Logo
@@ -85,8 +85,8 @@ function buildSectionMarker(section: Section) {
           ]}
         />
         <div className="mx-auto grid w-full max-w-135 grid-cols-1 gap-6 px-5 pt-5 md:max-w-none md:grid-cols-2 md:px-0">
-          <WorkImage
-            src="/images/work/new-member-on-the-map/section-hidden-by-default.webp"
+          <CaseStudyImage
+            src="/images/case-studies/new-member-on-the-map/section-hidden-by-default.webp"
             alt="Mall floor plan on mobile with an empty parking lot — the section there is hidden."
             width={510}
             height={718}
@@ -94,8 +94,8 @@ function buildSectionMarker(section: Section) {
             tag={{ label: "Default", side: "left" }}
             caption="Default: the section stays hidden, leaving only the parking lot."
           />
-          <WorkImage
-            src="/images/work/new-member-on-the-map/section-highlighted-active.webp"
+          <CaseStudyImage
+            src="/images/case-studies/new-member-on-the-map/section-highlighted-active.webp"
             alt="The same parking lot with the section highlighted in a red outline and its detail sheet open, showing section-1 (R)."
             width={510}
             height={718}

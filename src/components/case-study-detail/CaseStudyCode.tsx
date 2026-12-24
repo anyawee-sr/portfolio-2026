@@ -1,8 +1,8 @@
-export interface IWorkCodeProps {
+export interface ICaseStudyCodeProps {
   code: string;
 }
 
-export function WorkCode({ code }: IWorkCodeProps) {
+export function CaseStudyCode({ code }: ICaseStudyCodeProps) {
   return (
     <pre
       tabIndex={0}

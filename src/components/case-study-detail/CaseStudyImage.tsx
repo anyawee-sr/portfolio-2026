@@ -4,28 +4,28 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { EmbossedLabel } from "@/components/ui/EmbossedLabel";
 
 /** Closed set, not a className passthrough — cn() has no tailwind-merge to resolve two rotations. */
-export type TWorkImageRotation =
+export type TCaseStudyImageRotation =
   "-rotate-2" | "-rotate-1" | "rotate-0" | "rotate-1" | "rotate-2";
 
-export interface IWorkImageTag {
+export interface ICaseStudyImageTag {
   label: string;
   /** Top corner the tag hangs off — put a pair's tags on their outer corners. */
   side: "left" | "right";
 }
 
 /** Corner below md (images stack); centered on the top edge from md up, where the pair sits side by side. */
-const TAG_SIDE_CLASSES: Record<IWorkImageTag["side"], string> = {
+const TAG_SIDE_CLASSES: Record<ICaseStudyImageTag["side"], string> = {
   left: "-top-3 -left-3 md:left-1/2 md:-translate-x-1/2",
   right: "-top-3 -right-3 md:right-auto md:left-1/2 md:-translate-x-1/2",
 };
 
 /** Tilts against the card's own lean so the tag reads as stuck on afterwards. */
-const TAG_SIDE_ROTATIONS: Record<IWorkImageTag["side"], string> = {
+const TAG_SIDE_ROTATIONS: Record<ICaseStudyImageTag["side"], string> = {
   left: "-rotate-2",
   right: "rotate-3",
 };
 
-export interface IWorkFigureProps {
+export interface ICaseStudyImageProps {
   /** Omit to render the placeholder box; pass once a real asset exists. */
   src?: string;
   /** Real description, or "" for a purely decorative image (CLAUDE.md image rules). */
@@ -35,12 +35,12 @@ export interface IWorkFigureProps {
   label: string;
   caption?: string;
   /** Vary it between neighbouring images so a set doesn't tilt in lockstep. */
-  rotation?: TWorkImageRotation;
+  rotation?: TCaseStudyImageRotation;
   /** Embossed label over a top corner, e.g. "Before"/"After" on a comparison pair. */
-  tag?: IWorkImageTag;
+  tag?: ICaseStudyImageTag;
 }
 
-export function WorkImage({
+export function CaseStudyImage({
   src,
   alt,
   width,
@@ -49,7 +49,7 @@ export function WorkImage({
   caption,
   rotation = "-rotate-1",
   tag,
-}: IWorkFigureProps) {
+}: ICaseStudyImageProps) {
   return (
     <figure
       className={cn("relative rounded-lg bg-white p-2 shadow-xl", rotation)}

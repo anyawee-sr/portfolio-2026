@@ -9,7 +9,7 @@ import { Asterisk } from "@/components/ui/Asterisk";
 /**
  * Tape strips pinning the 404 card to the page. Config lives at module
  * scope the same way `HERO_TAG_POSITIONS` (Hero.tsx) and `CARD_LAYOUTS`
- * (Work.tsx) do — one array to scan instead of four near-identical
+ * (CaseStudies.tsx) do — one array to scan instead of four near-identical
  * `<Image>` blocks. `size` is two steps (md/lg), not a `clamp()`, because
  * the card itself only has two sizes (card-mobile.webp / card.webp) — see
  * the `type-scrawl`/`type-scribble` comment in globals.css for why.
@@ -54,7 +54,7 @@ const TAPES = [
 
 /**
  * The 404 page's content, rendered by `src/app/not-found.tsx` — kept as
- * its own component the same way `Hero`/`Skills`/`Work` are their own
+ * its own component the same way `Hero`/`Skills`/`CaseStudies` are their own
  * sections that `page.tsx` composes, rather than being inlined into
  * the route file.
  *

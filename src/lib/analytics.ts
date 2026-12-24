@@ -13,7 +13,10 @@ declare global {
  */
 export interface ITrackEvents {
   contact_click: { location: "header" | "about_me" | "footer" };
-  case_study_open: { slug: string; location: "work_grid" | "detail_nav" };
+  case_study_open: {
+    slug: string;
+    location: "case_studies_grid" | "detail_nav";
+  };
   video_play: { slug: string };
   resume_qr_open: { src: string };
 }

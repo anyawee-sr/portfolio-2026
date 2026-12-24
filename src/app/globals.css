@@ -8,6 +8,19 @@
 @import "../components/Header.css";
 @import "../components/AboutMe.css";
 @import "../components/Work.css";
+@import "../components/CaseStudies.css";
+
+/* ============================================================
+   CUSTOM VARIANTS
+   ============================================================ */
+
+/* `pinned:` — the Work section's scroll-pinned layout. Needs width
+   (two columns fit from `lg`) AND height: below ~760px tall the intro
+   copy no longer fits the 100vh pinned panel and would be cut off, so
+   short laptop viewports fall back to the carousel layout instead.
+   The component's JS mirrors this exact query in matchMedia — change
+   both together. */
+@custom-variant pinned (@media (min-width: 64rem) and (min-height: 47.5rem));
 
 /* ============================================================
    PRIMITIVES — raw values with no meaning attached. Never
@@ -25,10 +38,12 @@
   --neutral-25: #FDFAF6; /* card white */
   --neutral-20: #FCFCF8; /* photo-surface fallback — surface-graph's bg-color while its background image loads */
   --pink-100: #FDE6E0; /* pink tint */
+  --blue-100: #D9ECF6; /* pale sky — device-frame screen, from the case-study cover palette */
 
   /* pattern primitives */
   --dot-tint: rgba(107, 97, 92, 0.35); /* neutral-500 at low opacity — surface-dotted fill */
   --pupil-shadow-tint: rgba(0, 0, 0, 0.45);
+  --screen-shadow-tint: rgba(22, 16, 13, 0.35); /* neutral-900 ink — inner shadow on Work section device screens */
   --emboss-shade: rgba(0, 0, 0, 0.45); /* lower-right edge of a raised letter */
   --emboss-highlight: rgba(255, 255, 255, 0.35); /* upper-left edge of a raised letter */
 }
@@ -49,6 +64,9 @@
   --color-surface-card: var(--neutral-25);
   --color-surface-accent: var(--pink-100);
   --color-surface-photo-fallback: var(--neutral-20);
+  /* device frames in the Work section — the frame SVGs carry their own
+     baked-in colours; this covers the screen box drawn in CSS on top */
+  --color-device-screen: var(--blue-100); /* screen area while no screenshot is set */
 
   /* font family — Montserrat primary, Bai Jamjuree (Thai) then
      system fallbacks, in that order */
@@ -231,6 +249,22 @@
   text-wrap: balance;
 }
 
+/* BACKDROP — the Work section's decorative handwriting behind each
+   project's devices. Sized in `cqw`, not rem or clamp(): it tracks the
+   slide (an `@container`), whose width swings from a ~270px carousel
+   card to half a wide desktop — the rows have to fill whichever it is.
+   Pair with `font-handwriting`; it's aria-hidden decoration, never
+   copy anyone needs to read. 7.9cqw is sized to the longest `bgText` in
+   src/data/work.ts: a 14-character row ("FASHION ISLAND") measures 92% of
+   the slide, so 14 is the cap. Fixed on purpose — the project list rarely
+   changes; if the longest name changes, re-measure and update this. */
+@utility type-backdrop {
+  font-size: 7.9cqw;
+  line-height: 1.25;
+  letter-spacing: 0.42em;
+  font-weight: 400;
+}
+
 @utility type-code {
   font-family: var(--font-mono);
   font-size: 0.825rem; /* 13.2px */
@@ -405,8 +439,8 @@
 }
 
 /* SETTLE — rise-in's bounce without the fade or the climb, for an
-   element that's already painted when the page opens (WorkCardReveal's
-   cards on `/#work` or a mid-page refresh). Never touches `opacity`, so
+   element that's already painted when the page opens (CaseStudyCardReveal's
+   cards on `/#case-studies` or a mid-page refresh). Never touches `opacity`, so
    there's no blink-out frame, and both ends are the resting pose, so
    `both` + a stagger `animation-delay` holds it still instead of
    snapping it out of place during the wait. Same `translate`/`scale`

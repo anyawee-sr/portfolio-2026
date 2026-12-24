@@ -1,7 +1,7 @@
 import NextLink from "next/link";
 
 import type { ICaseStudy } from "@/data/caseStudies";
-import { workDetailPath } from "@/data/routes";
+import { caseStudyPath } from "@/data/routes";
 import { cn } from "@/lib/cn";
 
 import { ArrowRightIcon } from "@/components/ui/ArrowRightIcon";
@@ -25,10 +25,10 @@ export function CaseStudyCard({ study, className }: ICaseStudyCardProps) {
       <CaseStudyChip variant={study.type} />
       <h3 className="type-h3 line-clamp-4 text-center text-brand">
         <NextLink
-          href={workDetailPath(study.slug)}
+          href={caseStudyPath(study.slug)}
           {...trackAttrs("case_study_open", {
             slug: study.slug,
-            location: "work_grid",
+            location: "case_studies_grid",
           })}
           className="after:absolute after:inset-0 focus-visible:outline-none"
         >
@@ -42,7 +42,7 @@ export function CaseStudyCard({ study, className }: ICaseStudyCardProps) {
           stretches over the whole card, so a second <a> here would double
           the Tab stops and add a vague "read more" link for screen readers.
           Sits under the description, not at the card's foot: on mobile the
-          next card in Work's stack covers the bottom of this one. */}
+          next card in the Case Studies stack covers the bottom of this one. */}
       <span
         aria-hidden="true"
         className="type-body-s mt-2 mb-3 inline-flex items-center justify-center gap-1 uppercase italic text-brand underline-offset-2 group-hover:underline"

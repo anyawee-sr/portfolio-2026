@@ -1,9 +1,9 @@
-import { WorkCode } from "@/components/work-detail/WorkCode";
-import { WorkImage } from "@/components/work-detail/WorkImage";
+import { CaseStudyCode } from "@/components/case-study-detail/CaseStudyCode";
+import { CaseStudyImage } from "@/components/case-study-detail/CaseStudyImage";
 import { ProseList } from "@/components/prose/ProseList";
 import { ProseText } from "@/components/prose/ProseText";
 import { ProseSection } from "@/components/prose/ProseSection";
-import { WorkVideo } from "@/components/work-detail/WorkVideo";
+import { CaseStudyVideo } from "@/components/case-study-detail/CaseStudyVideo";
 
 export function BuildingsRefuseToComeBack() {
   return (
@@ -38,9 +38,9 @@ export function BuildingsRefuseToComeBack() {
             },
           ]}
         />
-        <WorkVideo
-          src="/videos/work/buildings-refuse-to-come-back/zoom-out-stuck-transparent.mp4"
-          poster="/images/work/buildings-refuse-to-come-back/zoom-out-stuck-transparent-poster.webp"
+        <CaseStudyVideo
+          src="/videos/case-studies/buildings-refuse-to-come-back/zoom-out-stuck-transparent.mp4"
+          poster="/images/case-studies/buildings-refuse-to-come-back/zoom-out-stuck-transparent-poster.webp"
           label="Zooming out from a floor plan: the 3D buildings appear but stay see-through."
           width={1340}
           height={1736}
@@ -56,7 +56,7 @@ export function BuildingsRefuseToComeBack() {
             "The cause: maptalks, the map library, and how it handles stops. I'd set the opacity up declaratively — basically telling the library 'make this number follow the zoom':",
           ]}
         />
-        <WorkCode
+        <CaseStudyCode
           code={`symbol: {
   polygonOpacity: {
     stops: [
@@ -106,7 +106,7 @@ export function BuildingsRefuseToComeBack() {
             "Ripped the logic out of symbol setup (runs once, ever) and dropped it into handleMapZoomEnd — which fires every time the zoom settles down. Then I set the value by hand with marker.setUniform(), which marks the marker dirty and forces a re-render with the fresh number:",
           ]}
         />
-        <WorkCode
+        <CaseStudyCode
           code={`handleMapZoomEnd() {
   const zoom = map.getZoom();
 
@@ -125,13 +125,13 @@ export function BuildingsRefuseToComeBack() {
             "The bug wasn't the only thing I walked away with — this task also came with a neat little math trick: turning a zoom level into an opacity, in one line. Here's the fade formula:",
           ]}
         />
-        <WorkCode code={`_.clamp((18 - zoom) / (18 - 17.5), 0, 1)`} />
+        <CaseStudyCode code={`_.clamp((18 - zoom) / (18 - 17.5), 0, 1)`} />
         <ProseText
           paragraphs={[
             "At first glance it looks like a formula that fell out of the sky, but it's really just linear interpolation:",
           ]}
         />
-        <WorkCode code={`(hi - zoom) / (hi - lo)`} />
+        <CaseStudyCode code={`(hi - zoom) / (hi - lo)`} />
         <ProseText paragraphs={["Easy way to remember it:"]} />
         <ProseList
           items={[
@@ -158,9 +158,9 @@ export function BuildingsRefuseToComeBack() {
             "Every time the zoom settles, opacity gets recalculated from the actual current zoom. Zoom in, zoom out, doesn't matter — the building fades on the way in and turns solid again on the way out, and the floor plan shows up right on cue.",
           ]}
         />
-        <WorkVideo
-          src="/videos/work/buildings-refuse-to-come-back/zoom-out-solid-after-fix.mp4"
-          poster="/images/work/buildings-refuse-to-come-back/zoom-out-solid-after-fix-poster.webp"
+        <CaseStudyVideo
+          src="/videos/case-studies/buildings-refuse-to-come-back/zoom-out-solid-after-fix.mp4"
+          poster="/images/case-studies/buildings-refuse-to-come-back/zoom-out-solid-after-fix-poster.webp"
           label="Zooming out from a floor plan: the 3D buildings return fully solid."
           width={1340}
           height={1730}
@@ -169,8 +169,8 @@ export function BuildingsRefuseToComeBack() {
           slug="buildings-refuse-to-come-back"
         />
         <div className="mx-auto grid w-full max-w-135 grid-cols-1 gap-6 px-5 pt-5 md:max-w-none md:grid-cols-2 md:px-0">
-          <WorkImage
-            src="/images/work/buildings-refuse-to-come-back/building-stuck-transparent.webp"
+          <CaseStudyImage
+            src="/images/case-studies/buildings-refuse-to-come-back/building-stuck-transparent.webp"
             alt="Map zoomed out with the 3D buildings stuck see-through, the streets visible through them."
             width={1630}
             height={1734}
@@ -178,8 +178,8 @@ export function BuildingsRefuseToComeBack() {
             tag={{ label: "Before", side: "left" }}
             caption="Stuck see-through."
           />
-          <WorkImage
-            src="/images/work/buildings-refuse-to-come-back/building-solid-after-fix.webp"
+          <CaseStudyImage
+            src="/images/case-studies/buildings-refuse-to-come-back/building-solid-after-fix.webp"
             alt="The same map view with the 3D buildings fully solid."
             width={1628}
             height={1734}

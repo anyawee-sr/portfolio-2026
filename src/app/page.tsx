@@ -1,4 +1,5 @@
 import { AboutMe } from "@/components/AboutMe";
+import { CaseStudies } from "@/components/CaseStudies";
 import { Hero } from "@/components/Hero";
 import { Skills } from "@/components/Skills";
 import { PaperTear } from "@/components/ui/PaperTear";
@@ -12,6 +13,7 @@ export default function Home() {
       <Skills />
       <PaperTear variant="skills-work" />
       <Work />
+      <CaseStudies />
       <AboutMe />
     </main>
   );

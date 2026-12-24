@@ -2,7 +2,7 @@ import type { Link } from "@/data/types";
 
 import { Pill } from "@/components/ui/Pill";
 import { ArrowRightIcon } from "@/components/ui/ArrowRightIcon";
-import { WorkEmbed } from "@/components/work-detail/WorkEmbed";
+import { CaseStudyEmbed } from "@/components/case-study-detail/CaseStudyEmbed";
 import { ProseText } from "@/components/prose/ProseText";
 import { ProseSection } from "@/components/prose/ProseSection";
 
@@ -40,7 +40,7 @@ export function ThatsAWrapOnMyEditingEra() {
             "Editing is mostly a timing problem. Every cut is a bet on how long a viewer's attention holds before the shot needs to change — hold too long and it drags, cut too soon and nothing registers. You don't learn that from a rulebook, you learn it by scrubbing the same ten seconds a hundred times until the rhythm feels right.",
           ]}
         />
-        <WorkEmbed
+        <CaseStudyEmbed
           videoId="wQ65XGhoM78"
           title="Video editing showreel, 2019–2022"
           caption="Showreel — 2:00"

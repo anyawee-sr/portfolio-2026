@@ -1,7 +1,7 @@
 import { trackAttrs } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 
-export interface IWorkVideoProps {
+export interface ICaseStudyVideoProps {
   src: string;
   /** Still shown before playback — iOS Safari shows nothing without one. */
   poster: string;
@@ -16,11 +16,11 @@ export interface IWorkVideoProps {
 }
 
 /**
- * Self-hosted sibling of WorkEmbed — same untilted paper-card shell, for short
+ * Self-hosted sibling of CaseStudyEmbed — same untilted paper-card shell, for short
  * silent clips. Plays only on request, so there's no autoplay motion to guard
  * for prefers-reduced-motion.
  */
-export function WorkVideo({
+export function CaseStudyVideo({
   src,
   poster,
   label,
@@ -29,7 +29,7 @@ export function WorkVideo({
   caption,
   className,
   slug,
-}: IWorkVideoProps) {
+}: ICaseStudyVideoProps) {
   return (
     <figure className={cn("rounded-lg bg-white p-4 shadow-2xl", className)}>
       <video

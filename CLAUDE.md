@@ -59,8 +59,10 @@ typography มาจาก `type-*` utility เท่านั้น ถ้า�
 | `type-body-s`  | 10px    | 600     | eyebrow                |
 | `type-label`   | 12px    | 700     | label (tracking กว้าง) |
 | `type-caption` | 11px    | 700     | คำบรรยาย               |
+| `type-tagline` | 40→80px | 400     | About Me tagline (ลายมือ), Work section `<h2>` |
 | `type-scrawl` / `type-scrawl-l`     | 92px / 120px | 400 | 404 card ตัวเลข `404` |
 | `type-scribble` / `type-scribble-l` | 56px / 64px  | 400 | 404 card headline     |
+| `type-backdrop` | 7.9cqw  | 400     | ลายมือพื้นหลัง Work section (ต้องอยู่ใน `@container`) |
 
 ขนาดที่เป็นช่วง (`48→96px` ฯลฯ) คือ `clamp()` ที่ฝังอยู่ **ในตัว utility เอง** — ไล่ตามความกว้างจอลื่นๆ อัตโนมัติ ไม่ต้องเติม `md:` ที่ component ทุกจุด ยังมี `text-wrap: balance` ผูกอยู่แล้วด้วย (ดูกฎข้อ 4)
 
@@ -140,7 +142,7 @@ export interface ICaseStudy { ... }
 ### Heading hierarchy
 
 ```
-h1  Anyawee Sr. / Frontend Engineer     [type-display]
+h1  Anyawee Sr. / Software Engineer     [type-display]
 ├── h2  FLUID DYNAMICS                  [type-h2]
 ├── h2  (section title ของ process)     [type-h2]
 │   ├── h3  FILL OUT THE FORM 01.       [type-h3]
@@ -160,7 +162,7 @@ h1  Anyawee Sr. / Frontend Engineer     [type-display]
 ```jsx
 <h1 className="type-display text-text-primary">
   Anyawee Sr.
-  <span className="block type-h2 text-brand">Frontend Engineer</span>
+  <span className="block type-h2 text-brand">Software Engineer</span>
 </h1>
 ```
 
@@ -250,7 +252,7 @@ breakpoint ใช้ default ของ Tailwind (`sm:640 md:768 lg:1024`) — �
 - **desktop: คง element ตกแต่งครบทุกชิ้น** (พื้นกราฟ + ของตกแต่งทั้งหมด)
 - **mobile: คงไว้แค่ googly eyes** — ตัดของตกแต่งอื่นออก (ลดความรกบนจอแคบ)
   ทำผ่าน responsive visibility: ของตกแต่งอื่น `hidden md:block`, googly eyes แสดงทั้งสองจอ
-- `type-display` มี `clamp()` ย่อเองได้ ✅ แต่ `type-h2` (บรรทัด "Frontend Engineer")
+- `type-display` มี `clamp()` ย่อเองได้ ✅ แต่ `type-h2` (บรรทัด "Software Engineer")
   เป็น 34px คงที่ — **ต้องเปิดมือถือดูจริง** ว่าคู่กับ display ที่ย่อแล้วสมส่วนไหม
 - googly eyes ต้อง `aria-hidden="true"` + เคารพ `prefers-reduced-motion` ถ้า animate
 
