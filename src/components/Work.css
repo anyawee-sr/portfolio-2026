@@ -131,10 +131,16 @@
   inset: 0 0 3.5rem;
 }
 
+/* The rows are a fixed count, but the area's height depends on the
+   slide's aspect — on a wide, short slide the last visible row gets cut
+   mid-letter. Fading the bottom ~30% out lets that row dissolve behind
+   the devices instead of ending on a hard edge, at any slide size. The
+   gradient only drives the mask's alpha; its colours never show. */
 .work-slide__bg {
   overflow: hidden;
   padding-top: 2cqw;
   white-space: nowrap;
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
 }
 
 .work-slide__devices {
