@@ -18,6 +18,27 @@
 .device-frame__screen {
   position: absolute;
   overflow: hidden;
+  container-type: size;
+}
+
+.device-frame__shot {
+  width: 100%;
+  height: 100%;
+}
+
+/* A faint shadow just inside the screen edge, so the screen reads as set
+   into the bezel instead of a flat sticker — and the white edges most
+   app screens have don't butt straight against the frame. On a layer
+   above the shot: an inset box-shadow on the screen itself would be
+   painted under the image. Sized in `cqmin` so it's the same share of
+   the screen at every frame size. */
+.device-frame__screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 3cqmin var(--screen-shadow-tint);
+  pointer-events: none;
 }
 
 .device-frame--mobile {
@@ -29,16 +50,6 @@
   width: 83.512%;
   height: 91.957%;
   border-radius: 11.28% / 5.2%;
-}
-
-/* separate from the screenshot so the notch stays on top of it */
-.device-frame__notch {
-  position: absolute;
-  left: 38.115%;
-  top: 4.674%;
-  width: 21.199%;
-  height: 3.043%;
-  border-radius: 999px;
 }
 
 .device-frame--desktop {
@@ -70,9 +81,35 @@
 .device-frame--kiosk-h .device-frame__screen {
   left: 8.571%;
   top: 12.857%;
-  width: 82.679%;
+  width: 82.857%;
   height: 36.071%;
-  clip-path: polygon(3.67% 1.98%, 95.68% 0%, 100% 99%, 0% 100%);
+  /* rounded trapezoid — clip-path: polygon() can't round corners; the
+     mask SVG is stretched to the box, which keeps the frame's aspect */
+  mask: url("/images/work/frames/kiosk-h-screen.svg") center / 100% 100%
+    no-repeat;
+}
+
+/* Warp the 16:9 shot into that trapezoid in real perspective, so the
+   whole screen shows and the top recedes — instead of stretching it to
+   the box and clipping the corners off. The trapezoid's top edge is
+   92% of its bottom (427 / 464 in kiosk-h.svg, r ≈ 0.9203), so tilting
+   the shot back 20° around its bottom edge needs:
+     height      = (1 / r) / cos 20°            ≈ 115.64% of the box
+     perspective = height · sin 20° / (1/r − 1) ≈ 456.4% of the box
+   which lands the top edge back on the box's top at exactly 92% width.
+   Both are in `cqh` (the screen box is a size container), so the warp
+   is identical at every frame size. The mask above rounds the corners and
+   trims the sub-pixel slivers left at the two top corners. The inner-
+   shadow layer gets the same warp, so its edges follow the trapezoid. */
+.device-frame--kiosk-h .device-frame__shot,
+.device-frame--kiosk-h .device-frame__screen::after {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  height: 115.64cqh;
+  transform-origin: 50% 100%;
+  transform: perspective(456.4cqh) rotateX(20deg);
 }
 
 /* ---------- Carousel strip (WorkStage.tsx) ----------

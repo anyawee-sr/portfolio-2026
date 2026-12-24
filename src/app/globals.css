@@ -39,11 +39,11 @@
   --neutral-20: #FCFCF8; /* photo-surface fallback — surface-graph's bg-color while its background image loads */
   --pink-100: #FDE6E0; /* pink tint */
   --blue-100: #D9ECF6; /* pale sky — device-frame screen, from the case-study cover palette */
-  --blue-600: #3E79A3; /* steel blue — device-frame shading */
 
   /* pattern primitives */
   --dot-tint: rgba(107, 97, 92, 0.35); /* neutral-500 at low opacity — surface-dotted fill */
   --pupil-shadow-tint: rgba(0, 0, 0, 0.45);
+  --screen-shadow-tint: rgba(22, 16, 13, 0.35); /* neutral-900 ink — inner shadow on Work section device screens */
   --emboss-shade: rgba(0, 0, 0, 0.45); /* lower-right edge of a raised letter */
   --emboss-highlight: rgba(255, 255, 255, 0.35); /* upper-left edge of a raised letter */
 }
@@ -65,9 +65,8 @@
   --color-surface-accent: var(--pink-100);
   --color-surface-photo-fallback: var(--neutral-20);
   /* device frames in the Work section — the frame SVGs carry their own
-     baked-in colours; these cover the bits drawn in CSS on top of them */
+     baked-in colours; this covers the screen box drawn in CSS on top */
   --color-device-screen: var(--blue-100); /* screen area while no screenshot is set */
-  --color-device-shade: var(--blue-600); /* phone notch */
 
   /* font family — Montserrat primary, Bai Jamjuree (Thai) then
      system fallbacks, in that order */

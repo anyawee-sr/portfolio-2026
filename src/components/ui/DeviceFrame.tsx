@@ -49,17 +49,14 @@ export function DeviceFrame({ device, src, className }: IDeviceFrameProps) {
             {...SCREEN_SIZE[device]}
             loading="lazy"
             className={cn(
-              "size-full",
-              // the horizontal kiosk's screen is a squashed trapezoid, so the
-              // 16:9 shot is stretched into it rather than cropped
+              "device-frame__shot",
+              // the horizontal kiosk's shot is warped in perspective to fit its
+              // tilted screen (Work.css), so it fills rather than crops
               device === "kiosk-h" ? "object-fill" : "object-cover object-top",
             )}
           />
         ) : null}
       </div>
-      {device === "mobile" ? (
-        <span className="device-frame__notch bg-device-shade" />
-      ) : null}
     </div>
   );
 }
