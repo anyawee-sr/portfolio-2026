@@ -41,6 +41,9 @@ export function Work() {
   return (
     <section
       id="work"
+      // smoothScrollTo collapses the pinned run while scrolling past it, so a
+      // nav click never animates through a panel that holds still
+      data-scroll-pin
       aria-labelledby="work-title"
       className="work scroll-mt-20 overflow-x-clip bg-surface-accent"
       // Work.css sizes the pinned section's scroll length from this
