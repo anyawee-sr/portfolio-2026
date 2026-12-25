@@ -11,12 +11,16 @@ const FRAME_SIZE: Record<TDevice, { width: number; height: number }> = {
   "kiosk-h": { width: 560, height: 560 },
 };
 
-/** Size each screenshot is exported at — export at exactly this to avoid a blurry or cropped screen. */
+/**
+ * Size each screenshot is exported at — export at exactly this to avoid a
+ * blurry or cropped screen. Each is ~2× the largest screen box a 1080p
+ * pinned slide draws, so retina stays sharp without shipping the raw capture.
+ */
 const SCREEN_SIZE: Record<TDevice, { width: number; height: number }> = {
-  mobile: { width: 780, height: 1688 },
-  desktop: { width: 1280, height: 800 },
-  "kiosk-v": { width: 720, height: 1280 },
-  "kiosk-h": { width: 1280, height: 720 },
+  mobile: { width: 426, height: 922 },
+  desktop: { width: 864, height: 540 },
+  "kiosk-v": { width: 576, height: 1024 },
+  "kiosk-h": { width: 1072, height: 603 },
 };
 
 export interface IDeviceFrameProps {
