@@ -55,8 +55,9 @@ export const caseStudies = [
     subTitle:
       "My first project of my own at a new job: a directory template built for malls, handed to a school.",
     imageId: "case-05",
-    // TODO: add imageSrc + rewrite imageAlt once the cover illustration exists
-    imageAlt: "Cover illustration for the New Kid at School case study.",
+    imageSrc: "/images/case-studies/new-kid-at-school/cover.webp",
+    imageAlt:
+      "Hand holding a phone showing a school campus map, a red route running from a pin by the football field to a pink building marked with a blue science-flask pin.",
   },
   {
     slug: "thats-a-wrap-on-my-editing-era",
